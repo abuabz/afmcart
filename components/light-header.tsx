@@ -1,57 +1,58 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import { Menu, X, ShoppingCart, Search } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { useCart } from "@/hooks/use-cart"
 import { usePathname, useRouter } from "next/navigation"
+import { Menu, Package, Search, ShoppingBag, X } from "lucide-react"
+import AveraLogo from "@/components/avera-logo"
+import MobileTabBar from "@/components/mobile-tab-bar"
+import StoreImage from "@/components/store-image"
+import { useCart } from "@/hooks/use-cart"
+import { useStoreCategories } from "@/hooks/use-store-categories"
+import { site } from "@/lib/site"
+import { fetchProducts, type StoreProduct } from "@/lib/storefront-products"
 
-interface ProductSuggestion {
-    _id: string
-    M06_product_sku_name: string
-    M06_thumbnail_image: string | null
-}
 
-const navigation = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Products", href: "/products" },
-    { name: "Track Order", href: "/track-order" },
-    { name: "Contact", href: "/contact" },
-]
-
-export default function LightHeader() {
+// Shop and product pages bring their own phone top bar; product pages also replace the tab bar with buy buttons
+export default function LightHeader({ hideOnMobile = false, hideTabs = false }: { hideOnMobile?: boolean; hideTabs?: boolean }) {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
-    const [isScrolled, setIsScrolled] = useState(false)
+    const [isSearchOpen, setIsSearchOpen] = useState(false)
     const [searchQuery, setSearchQuery] = useState("")
-    const [showSuggestions, setShowSuggestions] = useState(false)
-    const [suggestions, setSuggestions] = useState<ProductSuggestion[]>([])
+    const [suggestions, setSuggestions] = useState<StoreProduct[]>([])
     const [isSearching, setIsSearching] = useState(false)
     const [cartHydrated, setCartHydrated] = useState(false)
 
     const { getCartCount } = useCart()
+    const { hrefFor } = useStoreCategories()
     const pathname = usePathname()
     const router = useRouter()
-    const searchRef = useRef<HTMLDivElement>(null)
+    const headerRef = useRef<HTMLElement>(null)
+
+    const navigation = [
+        { name: "Shop All", href: "/products" },
+        { name: "Ethnic", href: hrefFor("Ethnic") },
+        { name: "Western", href: hrefFor("Western") },
+        { name: "About", href: "/about" },
+        { name: "Contact", href: "/contact" },
+    ]
+
+    const closePanels = () => {
+        setIsMenuOpen(false)
+        setIsSearchOpen(false)
+    }
 
     useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 10)
-        }
-        window.addEventListener("scroll", handleScroll)
-
         const handleClickOutside = (event: MouseEvent) => {
-            if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-                setShowSuggestions(false)
-            }
+            if (headerRef.current && !headerRef.current.contains(event.target as Node)) closePanels()
+        }
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") closePanels()
         }
         document.addEventListener("mousedown", handleClickOutside)
-
+        document.addEventListener("keydown", handleEscape)
         return () => {
-            window.removeEventListener("scroll", handleScroll)
             document.removeEventListener("mousedown", handleClickOutside)
+            document.removeEventListener("keydown", handleEscape)
         }
     }, [])
 
@@ -72,205 +73,160 @@ export default function LightHeader() {
             return
         }
 
-        const controller = new AbortController()
+        let isCurrent = true
         const timer = window.setTimeout(async () => {
             setIsSearching(true)
             try {
-                const response = await fetch(`/api/v1/customer/product-sku?search=${encodeURIComponent(query)}`, { signal: controller.signal })
-                const payload = await response.json()
-                setSuggestions(response.ok && payload.success ? payload.data.products_skus.slice(0, 5) : [])
-            } catch (error) {
-                if (!controller.signal.aborted) setSuggestions([])
+                const matches = await fetchProducts(query)
+                if (isCurrent) setSuggestions(matches.slice(0, 5))
+            } catch {
+                if (isCurrent) setSuggestions([])
             } finally {
-                if (!controller.signal.aborted) setIsSearching(false)
+                if (isCurrent) setIsSearching(false)
             }
         }, 220)
 
         return () => {
             window.clearTimeout(timer)
-            controller.abort()
+            isCurrent = false
         }
     }, [searchQuery])
 
-    const handleSearch = (e?: React.FormEvent) => {
-        e?.preventDefault()
-        if (searchQuery.trim()) {
-            router.push(`/products?search=${encodeURIComponent(searchQuery)}`)
-            setIsMenuOpen(false)
-            setShowSuggestions(false)
-        }
-    }
-
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === "Enter") {
-            handleSearch()
-        }
+    const handleSearch = (event: React.FormEvent) => {
+        event.preventDefault()
+        const query = searchQuery.trim()
+        if (!query) return
+        router.push(`/products?search=${encodeURIComponent(query)}`)
+        closePanels()
     }
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 flex flex-col items-center">
-            <div
-                className={`w-full border-b border-green-100/80 shadow-sm backdrop-blur-xl transition-all duration-300 ${isScrolled
-                    ? "bg-white/95 py-2"
-                    : "bg-white/90 py-3"
-                    }`}
-            >
-                <div className={`mx-auto max-w-7xl transition-all duration-300 ${isScrolled ? "px-4" : "px-6"} flex items-center justify-between`}>
+        <>
+        {!hideTabs && <MobileTabBar />}
+        <header ref={headerRef} className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-white text-avera-ink ${hideOnMobile ? "hidden md:block" : ""}`}>
+            <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-5 md:px-10 lg:px-16">
+                <Link href="/" aria-label={`${site.fullName} home`} className="shrink-0">
+                    <AveraLogo className="h-6 w-auto md:h-7" />
+                </Link>
 
-                    {/* Logo Section */}
-                    <Link href="/" className="flex items-center gap-2.5 group shrink-0" aria-label="AFM Cart home">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green-50 text-green-700 transition-colors group-hover:bg-green-100">
-                            <svg viewBox="300 340 580 340" className="h-7 w-7 fill-current" aria-hidden="true">
-                                <path d="M310 357h164l109 188h240l-30 42H560L455 400H345z" />
-                                <path d="M520 382h347l-34 53H553zM565 461h256l-32 53H598z" />
-                                <circle cx="609" cy="623" r="35" /><circle cx="745" cy="623" r="35" />
-                            </svg>
-                        </span>
-                        <span className="text-xl font-black text-gray-950">Afm<span className="text-green-700">cart</span></span>
-                    </Link>
+                <nav aria-label="Main" className="hidden h-[52px] items-center gap-7 rounded-full bg-neutral-100 px-9 lg:flex">
+                    {navigation.map((item, index) => (
+                        <Link
+                            key={item.name}
+                            href={item.href}
+                            className={`text-sm transition-colors hover:text-black ${pathname === item.href && (index === 0 || item.href !== "/products") ? "font-semibold text-black" : "text-neutral-600"}`}
+                        >
+                            {item.name}
+                        </Link>
+                    ))}
+                </nav>
 
-                    {/* Desktop Navigation */}
-                    <nav className="hidden lg:flex items-center space-x-8">
-                        {navigation.map((item) => (
-                            <Link
-                                key={item.name}
-                                href={item.href}
-                                className={`text-sm font-semibold tracking-wide transition-all duration-300 relative group ${pathname === item.href ? "text-green-700" : "text-gray-800 hover:text-green-700"
-                                    }`}
-                            >
-                                {item.name}
-                                <span className="absolute -bottom-1 left-1/2 w-0 h-0.5 bg-green-600 group-hover:w-full group-hover:left-0 transition-all duration-300" />
-                            </Link>
-                        ))}
-                    </nav>
+                <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        aria-label="Search products"
+                        aria-expanded={isSearchOpen}
+                        onClick={() => {
+                            setIsMenuOpen(false)
+                            setIsSearchOpen((open) => !open)
+                        }}
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-neutral-100 transition-colors hover:bg-avera-sand md:h-[52px] md:w-[52px]"
+                    >
+                        {isSearchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
+                    </button>
 
-                    {/* Action Buttons */}
-                    <div className="flex items-center space-x-3">
-                        {/* Search Icon (Desktop) */}
-                        <div className="hidden md:flex items-center relative" ref={searchRef}>
-                            <div className="flex items-center bg-white rounded-full px-3 py-1.5 border border-green-100 focus-within:ring-2 ring-green-500/30 transition-all">
-                                <Search className="w-4 h-4 text-gray-500 mr-2 cursor-pointer" onClick={() => handleSearch()} />
-                                <input
-                                    placeholder="Search..."
-                                    value={searchQuery}
-                                    onChange={(e) => {
-                                        setSearchQuery(e.target.value)
-                                        setShowSuggestions(true)
-                                    }}
-                                    onFocus={() => setShowSuggestions(true)}
-                                    onKeyDown={handleKeyDown}
-                                    className="bg-transparent border-none outline-none text-sm w-24 focus:w-40 transition-all placeholder:text-gray-400 text-gray-800"
-                                />
-                            </div>
+                    <div className="flex h-11 items-center rounded-full bg-avera-ink p-1 md:h-[52px]">
+                        <Link
+                            href="/track-order"
+                            aria-label="Track your order"
+                            title="Track your order"
+                            className="hidden h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:text-avera-sun sm:flex"
+                        >
+                            <Package className="h-5 w-5" />
+                        </Link>
+                        <Link
+                            href="/cart"
+                            className="flex h-full items-center gap-2 rounded-full bg-avera-sun px-4 text-sm font-medium transition-colors hover:bg-[#ffd433] md:px-5"
+                        >
+                            <ShoppingBag className="h-4 w-4" />
+                            <span>Cart({cartHydrated ? getCartCount() : 0})</span>
+                        </Link>
+                    </div>
 
-                            {/* Suggestions Dropdown */}
-                            {showSuggestions && searchQuery.trim().length >= 2 && (isSearching || suggestions.length > 0) && (
-                                <div className="absolute top-12 right-0 w-64 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden py-2 animate-in fade-in slide-in-from-top-2">
-                                    {isSearching ? <p className="px-4 py-3 text-xs text-gray-500">Searching products…</p> : suggestions.map((product) => (
-                                        <Link
-                                            key={product._id}
-                                            href={`/products/${product._id}`}
-                                            onClick={() => {
-                                                setShowSuggestions(false)
-                                                setSearchQuery("")
-                                            }}
-                                            className="flex items-center px-4 py-2 hover:bg-gray-50 transition-colors"
-                                        >
-                                            <div className="w-8 h-8 relative rounded overflow-hidden flex-shrink-0 mr-3">
-                                                <img
-                                                    src={product.M06_thumbnail_image || "/placeholder.svg"}
-                                                    alt={product.M06_product_sku_name}
-                                                    className="object-cover w-full h-full"
-                                                />
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <p className="text-sm font-medium text-gray-900 truncate">{product.M06_product_sku_name}</p>
-                                            </div>
-                                        </Link>
-                                    ))}
-                                    {!isSearching && suggestions.length > 0 && <button
-                                        onClick={() => handleSearch()}
-                                        className="w-full text-center text-xs text-green-700 font-medium py-2 border-t border-gray-50 hover:bg-green-50 mt-1"
-                                    >View all results</button>}
-                                </div>
+                    <button
+                        type="button"
+                        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isMenuOpen}
+                        onClick={() => {
+                            setIsSearchOpen(false)
+                            setIsMenuOpen((open) => !open)
+                        }}
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-neutral-100 md:h-[52px] md:w-[52px] lg:hidden"
+                    >
+                        {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                    </button>
+                </div>
+            </div>
+
+            {isSearchOpen && (
+                <div className="absolute inset-x-4 top-[88px] mx-auto max-w-xl rounded-3xl bg-white p-4 shadow-2xl shadow-black/15 ring-1 ring-black/5 lg:left-auto lg:right-16 lg:w-[440px]">
+                    <form onSubmit={handleSearch} className="flex h-12 items-center rounded-full bg-avera-cream pl-5 pr-1">
+                        <input
+                            autoFocus
+                            type="search"
+                            aria-label="Search products"
+                            placeholder="Search products"
+                            value={searchQuery}
+                            onChange={(event) => setSearchQuery(event.target.value)}
+                            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-neutral-500"
+                        />
+                        <button type="submit" aria-label="Search" className="flex h-10 w-10 items-center justify-center rounded-full bg-avera-sun">
+                            <Search className="h-4 w-4" />
+                        </button>
+                    </form>
+
+                    {searchQuery.trim().length >= 2 && (
+                        <div className="mt-3" aria-live="polite">
+                            {isSearching ? (
+                                <p className="px-3 py-2 text-sm text-neutral-500">Searching products…</p>
+                            ) : suggestions.length === 0 ? (
+                                <p className="px-3 py-2 text-sm text-neutral-500">No products match “{searchQuery.trim()}”.</p>
+                            ) : (
+                                suggestions.map((product) => (
+                                    <Link
+                                        key={product.id}
+                                        href={`/products/${product.id}`}
+                                        onClick={() => {
+                                            closePanels()
+                                            setSearchQuery("")
+                                        }}
+                                        className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-avera-cream"
+                                    >
+                                        <StoreImage src={product.image} alt="" width={44} height={44} className="h-11 w-11 rounded-xl object-cover" />
+                                        <span className="truncate text-sm font-medium">{product.name}</span>
+                                    </Link>
+                                ))
                             )}
                         </div>
+                    )}
+                </div>
+            )}
 
-                        <Link href="/cart">
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                className="relative h-10 w-10 rounded-full bg-green-50 hover:bg-green-100 text-gray-800 transition-all duration-300"
-                            >
-                                <ShoppingCart className="w-5 h-5" />
-                                <span className="absolute -top-1 -right-1 w-4 h-4 bg-green-700 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
-                                    {cartHydrated ? getCartCount() : 0}
-                                </span>
-                            </Button>
-                        </Link>
-
-                        <Link href="tel:+919207104571" className="hidden sm:block">
-                            <Button className="bg-green-700 hover:bg-green-800 text-white rounded-full px-5 h-10 text-xs font-bold shadow-sm transition-colors">
-                                Call Now
-                            </Button>
-                        </Link>
-
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className="lg:hidden h-10 w-10 p-0 rounded-full bg-green-50 hover:bg-green-100 text-gray-800"
+            {isMenuOpen && (
+                <nav aria-label="Mobile" className="absolute inset-x-4 top-[88px] rounded-3xl bg-avera-ink p-3 text-white shadow-2xl lg:hidden">
+                    {[...navigation, { name: "Track Order", href: "/track-order" }].map((item) => (
+                        <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={closePanels}
+                            className="block rounded-2xl px-5 py-3.5 font-display text-lg uppercase transition-colors hover:bg-white/10"
                         >
-                            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                        </Button>
-                    </div>
-                </div>
-            </div>
-
-            {/* Mobile Menu Overlay - Separate Floating Glass Box */}
-            <div
-                className={`lg:hidden w-[90%] max-w-sm mt-3 transition-all duration-500 ease-in-out origin-top ${isMenuOpen ? "opacity-100 translate-y-0 max-h-[500px]" : "opacity-0 -translate-y-4 max-h-0 pointer-events-none"
-                    }`}
-            >
-                <div className="bg-white/95 backdrop-blur-xl border border-green-100 shadow-xl overflow-hidden p-4">
-                    <div className="space-y-1">
-                        <div className="relative mb-4">
-                            <Search
-                                className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 cursor-pointer"
-                                onClick={() => handleSearch()}
-                            />
-                            <Input
-                                placeholder="Search products..."
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                onKeyDown={handleKeyDown}
-                                className="pl-10 w-full rounded-xl border-green-100 bg-green-50/50 text-gray-800 focus:ring-green-400"
-                            />
-                        </div>
-
-                        {navigation.map((item) => (
-                            <Link
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => setIsMenuOpen(false)}
-                                className={`block px-4 py-3 font-medium transition-all duration-300 rounded-xl ${pathname === item.href ? "bg-green-50 text-green-800" : "text-gray-700 hover:bg-gray-50"
-                                    }`}
-                            >
-                                <div className="flex items-center justify-between">
-                                    {item.name}
-                                    {pathname === item.href && <div className="w-1.5 h-1.5 rounded-full bg-green-600" />}
-                                </div>
-                            </Link>
-                        ))}
-
-                        <Link href="tel:+919207104571" onClick={() => setIsMenuOpen(false)}>
-                            <Button className="w-full mt-4 bg-green-700 hover:bg-green-800 text-white rounded-xl py-6 font-bold">
-                                Call Now
-                            </Button>
+                            {item.name}
                         </Link>
-                    </div>
-                </div>
-            </div>
-        </header >
+                    ))}
+                </nav>
+            )}
+        </header>
+        </>
     )
 }

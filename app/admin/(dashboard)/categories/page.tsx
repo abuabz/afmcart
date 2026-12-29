@@ -134,10 +134,10 @@ export default function AdminCategories() {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Categories</h1>
+          <h1 className="font-display text-2xl uppercase text-avera-ink">Categories</h1>
           <p className="text-slate-500 mt-1">Manage your product categories.</p>
         </div>
-        <button onClick={openAddModal} className="bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-bold flex items-center shadow-lg shadow-indigo-500/30 transition-all">
+        <button onClick={openAddModal} className="bg-avera-ink hover:bg-black text-white px-5 py-2.5 rounded-xl font-bold flex items-center shadow-lg shadow-black/10 transition-all">
           <Plus className="w-5 h-5 mr-2" />
           Add Category
         </button>
@@ -159,7 +159,7 @@ export default function AdminCategories() {
               {loading ? (
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center text-slate-400">
-                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-indigo-500" />
+                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-avera-ink" />
                     Loading categories...
                   </td>
                 </tr>
@@ -186,7 +186,7 @@ export default function AdminCategories() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center">
-                        <span className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold mr-2">
+                        <span className="w-6 h-6 rounded-full bg-avera-sand text-avera-ink flex items-center justify-center text-xs font-bold mr-2">
                           {cat.productCount || 0}
                         </span>
                         <span className="text-sm text-slate-600">Products</span>
@@ -198,7 +198,7 @@ export default function AdminCategories() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
-                      <button onClick={() => openEditModal(cat)} className="p-2 text-slate-400 hover:text-indigo-500 hover:bg-indigo-50 rounded-lg transition-colors">
+                      <button onClick={() => openEditModal(cat)} className="p-2 text-slate-400 hover:text-black hover:bg-avera-cream rounded-lg transition-colors">
                         <Edit className="w-4 h-4" />
                       </button>
                       <button onClick={() => handleDelete(cat._id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
@@ -264,8 +264,8 @@ export default function AdminCategories() {
                   type="text"
                   value={catName}
                   onChange={(e) => setCatName(e.target.value)}
-                  placeholder="e.g. Gifts, Toys, Jewellery"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-slate-900"
+                  placeholder="e.g. Salwar Suits, Maxi Dresses, Co-ord Sets"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all text-slate-900"
                 />
               </div>
             </div>
@@ -277,7 +277,7 @@ export default function AdminCategories() {
               <button 
                 onClick={handleSave} 
                 disabled={isSaving}
-                className="px-5 py-2.5 rounded-xl font-bold text-white bg-indigo-500 hover:bg-indigo-600 flex items-center transition-colors disabled:opacity-70"
+                className="px-5 py-2.5 rounded-xl font-bold text-white bg-avera-ink hover:bg-black flex items-center transition-colors disabled:opacity-70"
               >
                 {isSaving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 {editingId ? "Save Changes" : "Create Category"}

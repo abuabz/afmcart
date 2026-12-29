@@ -1,11 +1,22 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Nunito } from "next/font/google"
+import { Instrument_Serif, Inter_Tight } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import StorefrontData from "@/components/storefront-data"
 import ToastProvider from "@/components/toast-provider"
+import { getCategories } from "@/lib/backend/storefront/catalog"
+import { site } from "@/lib/site"
+import { CATEGORIES_KEY } from "@/lib/storefront-products"
 
-const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "900"] })
+const interTight = Inter_Tight({ subsets: ["latin"] })
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-serif" })
+const display = localFont({
+  src: "./fonts/special-gothic-expanded-one.woff2",
+  variable: "--font-display",
+  display: "swap",
+})
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
@@ -13,27 +24,17 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "Afm cart | Gifts, Toys & Jewellery",
-  description: "Find thoughtful gifts, playful toys, and jewellery at Afm cart in Valiyora, Vengara, Malappuram.",
-  applicationName: "Afm cart",
-  authors: [{ name: "Afm cart" }],
-  keywords: [
-    "gifts in Malappuram", 
-    "toys in Vengara", 
-    "jewellery in Kerala", 
-    "gift shop in Malappuram",
-    "kids toys Kerala",
-    "Afm cart gifts", 
-    "jewellery Vengara",
-    "Afm cart", 
-    "toys Malappuram"
-  ],
-  creator: "Afm cart",
-  publisher: "Afm cart",
+  title: `${site.fullName} | Women's Wear in Tirurangadi, Kerala`,
+  description: site.description,
+  applicationName: site.fullName,
+  authors: [{ name: site.fullName }],
+  keywords: ["Avera", "Avera Fashion Store", "women's wear", "salwar suits", "maxi dresses", "co-ord sets", "skirt sets", "western wear", "dress shop Tirurangadi"],
+  creator: site.fullName,
+  publisher: site.fullName,
   icons: {
-    icon: "/afm-cart-icon.svg",
-    shortcut: "/afm-cart-icon.svg",
-    apple: "/afm-cart-icon.svg",
+    icon: "/avera-icon.svg",
+    shortcut: "/avera-icon.svg",
+    apple: "/avera-icon.svg",
   },
 }
 
@@ -46,35 +47,37 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={nunito.className}>
+      <body className={`${interTight.className} ${display.variable} ${serif.variable}`}>
         <Providers>
           <ThemeProvider
             attribute="class"
             defaultTheme="light"
             disableTransitionOnChange
           >
-            {children}
+            <StorefrontData preload={[{ queryKey: CATEGORIES_KEY, load: getCategories }]}>{children}</StorefrontData>
             <ToastProvider />
           </ThemeProvider>
         </Providers>
         
-        {/* Local Business SEO Schema Markup */}
+        {/* Store SEO schema markup */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Store",
-              "name": "Afm cart",
-              "description": "Shop toys, cycles, and kids' rides from Afm cart in Valiyora, Vengara, Malappuram.",
+              "@type": "ClothingStore",
+              "name": site.fullName,
+              "description": site.description,
+              "telephone": site.phoneHref.slice(4),
+              "hasMap": site.mapLink,
               "address": {
                 "@type": "PostalAddress",
-                "addressLocality": "Vengara",
+                "addressLocality": site.locality,
                 "addressRegion": "Kerala",
+                "postalCode": site.postalCode,
                 "addressCountry": "IN"
               },
-              "telephone": "+919207104571",
-              "email": "Afmcarts@gmail.com"
+              "sameAs": [site.instagram]
             })
           }}
         />

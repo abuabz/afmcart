@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/backend/db";
 import { ProductCategory } from "@/lib/backend/models/productCategory.model";
 import { deleteUnusedUploads } from "@/lib/backend/uploads";
+import { refreshStorefront } from "@/lib/backend/storefront/catalog";
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
   try {
@@ -21,6 +22,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     }
     if (before?.M04_image && before.M04_image !== M04_image) await deleteUnusedUploads([before.M04_image]);
 
+    refreshStorefront();
     return NextResponse.json({ success: true, message: "Category updated successfully", data: updated });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
@@ -43,6 +45,7 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
     }
     await deleteUnusedUploads([deleted.M04_image]);
 
+    refreshStorefront();
     return NextResponse.json({ success: true, message: "Category deleted successfully" });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

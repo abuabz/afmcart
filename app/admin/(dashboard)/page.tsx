@@ -48,16 +48,16 @@ export default function AdminDashboard() {
   });
 
   const kpis = [
-    { title: "Online Orders", value: loadingOrders ? "..." : onlineOrders.length, icon: PackageCheck, href: "/admin/orders", color: "text-green-700", bg: "bg-green-50" },
-    { title: "Total Products", value: loadingProducts ? "..." : products.length, icon: Package, href: "/admin/products", color: "text-green-700", bg: "bg-green-50" },
+    { title: "Online Orders", value: loadingOrders ? "..." : onlineOrders.length, icon: PackageCheck, href: "/admin/orders", color: "text-avera-ink", bg: "bg-avera-cream" },
+    { title: "Total Products", value: loadingProducts ? "..." : products.length, icon: Package, href: "/admin/products", color: "text-avera-ink", bg: "bg-avera-cream" },
     { title: "Categories", value: loadingCategories ? "..." : categories.length, icon: ShoppingCart, href: "/admin/categories", color: "text-emerald-500", bg: "bg-emerald-50" },
   ]
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Dashboard Overview</h1>
-        <p className="text-slate-500 mt-1">Afm cart store overview and customer activity.</p>
+        <h1 className="font-display text-2xl uppercase text-avera-ink">Dashboard Overview</h1>
+        <p className="text-slate-500 mt-1">Avera Fashion Store overview and customer activity.</p>
       </div>
 
       {/* KPI Cards */}
@@ -83,13 +83,13 @@ export default function AdminDashboard() {
       <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between gap-4">
           <div><h2 className="text-lg font-bold text-slate-950">Latest online orders</h2><p className="mt-1 text-sm text-slate-500">Customer orders placed through the storefront.</p></div>
-          <Link href="/admin/orders" className="text-sm font-bold text-green-800 hover:text-green-950">Manage orders</Link>
+          <Link href="/admin/orders" className="text-sm font-bold text-avera-ink hover:text-black">Manage orders</Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[620px] text-left text-sm">
             <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th className="px-5 py-3">Order</th><th className="px-5 py-3">Customer</th><th className="px-5 py-3">Status</th><th className="px-5 py-3 text-right">Total</th></tr></thead>
             <tbody className="divide-y divide-slate-100">
-              {loadingOrders ? <tr><td colSpan={4} className="px-5 py-10 text-center text-slate-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin text-green-700" />Loading orders</td></tr> : onlineOrders.length === 0 ? <tr><td colSpan={4} className="px-5 py-10 text-center text-slate-500">No online orders yet.</td></tr> : onlineOrders.slice(0, 5).map((order: any) => <tr key={order._id}><td className="px-5 py-3 font-bold text-slate-900">{order.orderNumber}</td><td className="px-5 py-3 text-slate-700">{order.customer.name}</td><td className="px-5 py-3 capitalize text-slate-600">{order.status}</td><td className="px-5 py-3 text-right font-semibold text-slate-900">₹{order.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</td></tr>)}
+              {loadingOrders ? <tr><td colSpan={4} className="px-5 py-10 text-center text-slate-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin text-avera-ink" />Loading orders</td></tr> : onlineOrders.length === 0 ? <tr><td colSpan={4} className="px-5 py-10 text-center text-slate-500">No online orders yet.</td></tr> : onlineOrders.slice(0, 5).map((order: any) => <tr key={order._id}><td className="px-5 py-3 font-bold text-slate-900">{order.orderNumber}</td><td className="px-5 py-3 text-slate-700">{order.customer.name}</td><td className="px-5 py-3 capitalize text-slate-600">{order.status}</td><td className="px-5 py-3 text-right font-semibold text-slate-900">₹{order.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</td></tr>)}
             </tbody>
           </table>
         </div>
@@ -102,7 +102,7 @@ export default function AdminDashboard() {
             <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
             <h2 className="text-xl font-bold text-slate-900">Featured Products</h2>
           </div>
-          <Link href="/admin/featured" className="text-indigo-500 font-bold hover:text-indigo-600 transition-colors text-sm">Manage Featured</Link>
+          <Link href="/admin/featured" className="text-avera-ink font-bold hover:text-black transition-colors text-sm">Manage Featured</Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
@@ -118,7 +118,7 @@ export default function AdminDashboard() {
               {loadingFeatured ? (
                 <tr>
                   <td colSpan={4} className="px-6 py-12 text-center text-slate-400">
-                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-indigo-500" />
+                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-avera-ink" />
                     Loading featured products...
                   </td>
                 </tr>
@@ -130,7 +130,7 @@ export default function AdminDashboard() {
                 </tr>
               ) : (
                 featured.map((item: any, idx: number) => {
-                  const product = item.M06_product_sku_id || {};
+                  const product = item.P01_M06_product_id || {};
                   const category = product.M06_M05_product_id?.M05_M04_product_category?.M04_category_name || "Unknown";
                   
                   return (

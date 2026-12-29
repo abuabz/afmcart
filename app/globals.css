@@ -138,3 +138,71 @@
 .animate-float-slow {
   animation: float-reverse 7s ease-in-out infinite;
 }
+
+/* Scroll effects: see lib/motion.ts. Nothing is hidden until components/scroll-motion.tsx is running. */
+[data-reveal] {
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms),
+    translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms),
+    scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+[data-motion] [data-reveal]:not([data-seen]) {
+  opacity: 0;
+  translate: 0 44px;
+}
+
+[data-motion] [data-reveal="left"]:not([data-seen]) {
+  translate: -44px 0;
+}
+
+[data-motion] [data-reveal="right"]:not([data-seen]) {
+  translate: 44px 0;
+}
+
+[data-motion] [data-reveal="zoom"]:not([data-seen]) {
+  translate: none;
+  scale: 0.9;
+}
+
+[data-reveal="wipe"] > :first-child {
+  clip-path: inset(0 0 0 0 round 16px);
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+[data-motion] [data-reveal="wipe"]:not([data-seen]) {
+  opacity: 1;
+  translate: none;
+}
+
+[data-motion] [data-reveal="wipe"]:not([data-seen]) > :first-child {
+  clip-path: inset(100% 0 0 0 round 16px);
+}
+
+[data-motion="drawn"] [data-move] {
+  will-change: translate, scale;
+}
+
+/* First-screen entrance, played once as the page opens */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--enter-delay, 0ms) backwards;
+  }
+
+  .enter-pop {
+    animation: enter-pop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) var(--enter-delay, 0ms) backwards;
+  }
+}
+
+@keyframes enter {
+  from {
+    translate: var(--enter-x, 0) var(--enter-y, 56px);
+  }
+}
+
+@keyframes enter-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

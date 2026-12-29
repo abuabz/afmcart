@@ -96,10 +96,10 @@ export default function FeaturedProducts() {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Featured Products</h1>
+          <h1 className="font-display text-2xl uppercase text-avera-ink">Featured Products</h1>
           <p className="text-slate-500 mt-1">Highlight your best products on the storefront.</p>
         </div>
-        <button onClick={() => setIsModalOpen(true)} className="bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-bold flex items-center shadow-lg shadow-indigo-500/30 transition-all">
+        <button onClick={() => setIsModalOpen(true)} className="bg-avera-ink hover:bg-black text-white px-5 py-2.5 rounded-xl font-bold flex items-center shadow-lg shadow-black/10 transition-all">
           <Plus className="w-5 h-5 mr-2" />
           Add to Featured
         </button>
@@ -120,7 +120,7 @@ export default function FeaturedProducts() {
               {loading ? (
                 <tr>
                   <td colSpan={4} className="px-6 py-12 text-center text-slate-400">
-                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-indigo-500" />
+                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-avera-ink" />
                     Loading featured products...
                   </td>
                 </tr>
@@ -201,7 +201,7 @@ export default function FeaturedProducts() {
                       <button
                         onClick={() => handleAddFeatured(prod._id)}
                         disabled={isAdding === prod._id}
-                        className="px-4 py-2 bg-indigo-50 text-indigo-600 font-bold text-sm rounded-xl hover:bg-indigo-100 transition-colors disabled:opacity-50"
+                        className="px-4 py-2 bg-avera-cream text-avera-ink font-bold text-sm rounded-xl hover:bg-avera-cream transition-colors disabled:opacity-50"
                       >
                         {isAdding === prod._id ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add"}
                       </button>

@@ -127,6 +127,33 @@ export async function getSkuVariants(skuId: string, productId: any): Promise<Var
   return (bySku.get(String(skuId)) || []).map(({ name, value }) => ({ name, value }))
 }
 
+const SIZE_ORDER = ["xxs", "xs", "s", "m", "l", "xl", "xxl", "2xl", "xxxl", "3xl", "4xl", "5xl"]
+
+function compareSizes(a: string, b: string) {
+  const [x, y] = [SIZE_ORDER.indexOf(key(a)), SIZE_ORDER.indexOf(key(b))]
+  if (x !== -1 && y !== -1) return x - y
+  return a.localeCompare(b, undefined, { numeric: true })
+}
+
+// Every size a product is sold in, smallest first
+export async function getProductSizes(productIds: any[]) {
+  const ids = [...new Set(productIds.map(String))].filter((id) => mongoose.isValidObjectId(id))
+  const [bySku, skus] = await Promise.all([
+    loadConfigs(ids),
+    ProductSKU.find({ M06_M05_product_id: { $in: ids }, M06_deleted_at: null } as any).select("M06_M05_product_id").lean(),
+  ])
+  const sizes = new Map<string, string[]>()
+  for (const sku of skus as any[]) {
+    const productId = String(sku.M06_M05_product_id)
+    for (const { name, value } of bySku.get(String(sku._id)) ?? []) {
+      const known = sizes.get(productId) ?? []
+      if (/size/i.test(name) && !known.includes(value)) sizes.set(productId, [...known, value])
+    }
+  }
+  for (const list of sizes.values()) list.sort(compareSizes)
+  return sizes
+}
+
 // Display data for the admin list: "Red / 26" per SKU, and SKUs lacking options inside a variant group
 export async function getVariantLabels(skus: { _id: any; productId: any }[]) {
   const productIds = [...new Set(skus.map((s) => String(s.productId)).filter((p) => mongoose.isValidObjectId(p)))]

@@ -11,6 +11,7 @@ import {
   normalizeVariants,
   setSkuVariants,
 } from "@/lib/backend/products/variants";
+import { refreshStorefront } from "@/lib/backend/storefront/catalog";
 
 export async function PUT(request: Request, { params }: { params: { id: string } }) {
   try {
@@ -75,6 +76,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     if (attrs) await setSkuVariants(skuRecord.M06_M05_product_id, params.id, attrs);
     await deleteUnusedUploads([...oldImages, skuRecord.M06_thumbnail_image]);
 
+    refreshStorefront();
     return NextResponse.json({ success: true, message: "Product updated successfully" });
   } catch (error: any) {
     const status = error instanceof VariantError ? 400 : 500;
@@ -115,6 +117,7 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
     await ProductSKUImage.deleteMany({ M07_M06_product_sku_id: params.id } as any);
     await deleteUnusedUploads([...images.map((i) => i.M07_image_path), deletedSKU.M06_thumbnail_image]);
 
+    refreshStorefront();
     return NextResponse.json({ success: true, message: "Product deleted successfully" });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

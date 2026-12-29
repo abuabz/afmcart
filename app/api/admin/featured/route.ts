@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/backend/db";
 import { FeaturedProductModel } from "@/lib/backend/models/featuredProduct.model";
 import { ProductSKU } from "@/lib/backend/models/productSKU.model";
+import { refreshStorefront } from "@/lib/backend/storefront/catalog";
 
 export async function GET() {
   try {
@@ -44,6 +45,7 @@ export async function POST(request: Request) {
       P01_order: nextOrder
     });
 
+    refreshStorefront();
     return NextResponse.json({ success: true, message: "Product added to featured list", data: newFeatured }, { status: 201 });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

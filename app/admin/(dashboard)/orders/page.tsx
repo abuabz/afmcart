@@ -19,7 +19,7 @@ interface OrderRow {
 const statusClass: Record<OrderStatus, string> = {
   placed: "bg-amber-50 text-amber-800 border-amber-200",
   confirmed: "bg-sky-50 text-sky-800 border-sky-200",
-  packing: "bg-indigo-50 text-indigo-800 border-indigo-200",
+  packing: "bg-avera-cream text-avera-ink border-avera-sand",
   shipped: "bg-violet-50 text-violet-800 border-violet-200",
   delivered: "bg-green-50 text-green-800 border-green-200",
   cancelled: "bg-red-50 text-red-800 border-red-200",
@@ -80,12 +80,12 @@ export default function OrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-green-800">Storefront</p>
-          <h1 className="mt-1 text-3xl font-black text-slate-950">Orders</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-avera-ink">Storefront</p>
+          <h1 className="mt-1 font-display text-2xl uppercase text-avera-ink">Orders</h1>
           <p className="mt-1 text-sm text-slate-500">Review customer purchases and keep delivery status current.</p>
         </div>
         <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
-          <PackageCheck className="h-5 w-5 text-green-700" />
+          <PackageCheck className="h-5 w-5 text-avera-ink" />
           <div><p className="text-xs text-slate-500">Open in this view</p><p className="font-bold text-slate-900">{activeOrders}</p></div>
         </div>
       </div>
@@ -93,9 +93,9 @@ export default function OrdersPage() {
       <div className="flex flex-col gap-3 sm:flex-row">
         <label className="relative min-w-0 flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order, customer, or mobile" className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-900 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/15" />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search order, customer, or mobile" className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-900 outline-none focus:border-avera-ink focus:ring-2 focus:ring-avera-sun" />
         </label>
-        <select value={status} onChange={(event) => setStatus(event.target.value)} className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/15" aria-label="Filter by order status">
+        <select value={status} onChange={(event) => setStatus(event.target.value)} className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-avera-ink focus:ring-2 focus:ring-avera-sun" aria-label="Filter by order status">
           <option value="all">All statuses</option>
           {statuses.map((value) => <option key={value} value={value}>{value[0].toUpperCase() + value.slice(1)}</option>)}
         </select>
@@ -111,18 +111,18 @@ export default function OrdersPage() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {loading ? (
-                <tr><td colSpan={7} className="py-16 text-center text-slate-500"><Loader2 className="mr-2 inline h-5 w-5 animate-spin text-green-700" />Loading orders</td></tr>
+                <tr><td colSpan={7} className="py-16 text-center text-slate-500"><Loader2 className="mr-2 inline h-5 w-5 animate-spin text-avera-ink" />Loading orders</td></tr>
               ) : orders.length === 0 ? (
                 <tr><td colSpan={7} className="py-16 text-center text-slate-500">No customer orders found.</td></tr>
               ) : orders.map((order) => (
-                <tr key={order._id} className="align-top hover:bg-green-50/30">
+                <tr key={order._id} className="align-top hover:bg-avera-cream">
                   <td className="whitespace-nowrap px-4 py-4 font-bold text-slate-900">{order.orderNumber}</td>
-                  <td className="px-4 py-4"><p className="font-semibold text-slate-900">{order.customer.name}</p><a href={`tel:${order.customer.phone}`} className="mt-1 block text-xs text-slate-500 hover:text-green-800">{order.customer.phone}</a><p className="mt-1 text-xs text-slate-500">{order.customer.place}, {order.customer.district} {order.customer.pincode}</p></td>
+                  <td className="px-4 py-4"><p className="font-semibold text-slate-900">{order.customer.name}</p><a href={`tel:${order.customer.phone}`} className="mt-1 block text-xs text-slate-500 hover:text-black">{order.customer.phone}</a><p className="mt-1 text-xs text-slate-500">{order.customer.place}, {order.customer.district} {order.customer.pincode}</p></td>
                   <td className="max-w-[240px] px-4 py-4 text-slate-600">{order.items.reduce((sum, item) => sum + item.quantity, 0)} items · {order.items.slice(0, 2).map((item) => item.name).join(", ")}{order.items.length > 2 ? "…" : ""}</td>
                   <td className="whitespace-nowrap px-4 py-4 font-bold text-slate-900">₹{order.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</td>
                   <td className="whitespace-nowrap px-4 py-4 text-slate-500">{new Date(order.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
                   <td className="px-4 py-4"><select value={order.status} disabled={savingId === order._id || ["delivered", "cancelled"].includes(order.status)} onChange={(event) => updateStatus(order, event.target.value as OrderStatus)} className={`h-9 rounded-md border px-2 text-xs font-bold capitalize outline-none disabled:cursor-not-allowed disabled:opacity-70 ${statusClass[order.status]}`} aria-label={`Update status for ${order.orderNumber}`}>{statuses.map((value) => <option key={value} value={value}>{value}</option>)}</select></td>
-                  <td className="px-4 py-4 text-right"><button onClick={() => setSelected(order)} className="text-sm font-bold text-green-800 hover:text-green-950">Details</button></td>
+                  <td className="px-4 py-4 text-right"><button onClick={() => setSelected(order)} className="text-sm font-bold text-avera-ink hover:text-black">Details</button></td>
                 </tr>
               ))}
             </tbody>
@@ -134,7 +134,7 @@ export default function OrdersPage() {
         <div className="fixed inset-0 z-[70] flex justify-end bg-slate-950/35" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
           <aside className="h-full w-full max-w-xl overflow-y-auto bg-white p-5 shadow-2xl sm:p-7" aria-label={`Order ${selected.orderNumber} details`}>
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-5">
-              <div><p className="text-xs font-bold uppercase tracking-wide text-green-800">Order details</p><h2 className="mt-1 text-2xl font-black text-slate-950">{selected.orderNumber}</h2></div>
+              <div><p className="text-xs font-bold uppercase tracking-wide text-avera-ink">Order details</p><h2 className="mt-1 text-2xl font-black text-slate-950">{selected.orderNumber}</h2></div>
               <button onClick={() => setSelected(null)} className="rounded-md p-2 text-slate-500 hover:bg-slate-100" aria-label="Close order details">×</button>
             </div>
             <div className="space-y-6 py-5">

@@ -1,6 +1,6 @@
-# Afm Cart
+# Avera Fashion Store
 
-Afm Cart is a Next.js storefront for gifts, toys, and jewellery, with product administration, online order management, and guest order tracking.
+Avera Fashion Store is a Next.js storefront for women's wear, with product administration, online order management, and guest order tracking.
 
 ## Local Development
 

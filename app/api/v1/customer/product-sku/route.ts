@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/backend/db";
 import { ProductSKU } from "@/lib/backend/models/productSKU.model";
 import { Product } from "@/lib/backend/models/product.model";
-import { getVariantLabels } from "@/lib/backend/products/variants";
+import { getProductSizes, getVariantLabels } from "@/lib/backend/products/variants";
 
 function cleanUrl(url?: string | null): string {
   if (!url) return "";
@@ -50,14 +50,17 @@ export async function GET(request: Request) {
 
     const products = await ProductSKU.find(query).populate("M06_M05_product_id").lean();
 
-    const labels = await getVariantLabels(
-      products.map((p: any) => ({ _id: p._id, productId: p.M06_M05_product_id?._id ?? p.M06_M05_product_id }))
-    );
+    const parentId = (p: any) => p.M06_M05_product_id?._id ?? p.M06_M05_product_id;
+    const [labels, sizes] = await Promise.all([
+      getVariantLabels(products.map((p: any) => ({ _id: p._id, productId: parentId(p) }))),
+      getProductSizes(products.map(parentId)),
+    ]);
     const cleanedProducts = products.map((prod: any) => ({
       ...prod,
       M06_thumbnail_image: cleanUrl(prod.M06_thumbnail_image),
       variant_label: labels.get(String(prod._id))?.label || "",
-      variant_missing: labels.get(String(prod._id))?.missing || false
+      variant_missing: labels.get(String(prod._id))?.missing || false,
+      product_sizes: sizes.get(String(parentId(prod))) || []
     }));
 
     return NextResponse.json({

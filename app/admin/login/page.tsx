@@ -38,17 +38,17 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-lg shadow-2xl p-8 relative overflow-hidden">
+    <div className="min-h-screen bg-avera-ink flex items-center justify-center p-4">
+      <div className="max-w-md w-full bg-white rounded-[32px] shadow-2xl p-8 relative overflow-hidden">
         {/* Decorative background shapes */}
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-green-500/10 blur-2xl"></div>
+        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-avera-sun/40 blur-2xl"></div>
         <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-32 h-32 rounded-full bg-amber-500/10 blur-2xl"></div>
 
         <div className="relative z-10 flex flex-col items-center mb-8">
-          <div className="w-16 h-16 bg-green-50 rounded-lg flex items-center justify-center mb-4 shadow-inner border border-green-100">
-            <ShoppingBag className="w-8 h-8 text-green-700" />
+          <div className="w-16 h-16 bg-avera-sun rounded-full flex items-center justify-center mb-4 shadow-inner ">
+            <ShoppingBag className="w-8 h-8 text-avera-ink" />
           </div>
-          <h2 className="text-2xl font-extrabold text-slate-900">Afm cart admin</h2>
+          <h2 className="text-2xl font-extrabold text-slate-900">Avera Fashion Store</h2>
           <p className="text-slate-500 text-sm mt-1">Sign in to manage products and orders</p>
         </div>
 
@@ -67,7 +67,7 @@ export default function AdminLogin() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 text-slate-900 border border-slate-200 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-green-600 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-slate-50 text-slate-900 border border-slate-200 rounded-lg focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all"
                 placeholder="Enter admin username"
                 required
               />
@@ -82,7 +82,7 @@ export default function AdminLogin() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 text-slate-900 border border-slate-200 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-green-600 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-slate-50 text-slate-900 border border-slate-200 rounded-lg focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all"
                 placeholder="••••••••"
                 required
               />
@@ -92,7 +92,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-green-800 hover:bg-green-900 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-green-800/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center"
+            className="w-full bg-avera-ink hover:bg-black text-white font-semibold py-3.5 px-4 rounded-full shadow-lg shadow-black/10 transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Sign In"}
           </button>

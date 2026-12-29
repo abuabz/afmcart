@@ -6,6 +6,8 @@ import { connectDB } from "@/lib/backend/db";
 import { CustomerOrder } from "@/lib/backend/models/customerOrder.model";
 import { ProductSKU } from "@/lib/backend/models/productSKU.model";
 import { getStorefrontSettings } from "@/lib/backend/storefront/settings";
+import { site } from "@/lib/site";
+import { refreshStorefront } from "@/lib/backend/storefront/catalog";
 
 const orderInput = z.object({
   customer: z.object({
@@ -76,7 +78,7 @@ export async function POST(request: Request) {
     const deliveryCharge = subtotal > 50 ? 0 : 9.99;
     const settings = await getStorefrontSettings();
     const orderId = new Types.ObjectId();
-    const orderNumber = `AFM-${randomBytes(4).toString("hex").toUpperCase()}`;
+    const orderNumber = `AVR-${randomBytes(4).toString("hex").toUpperCase()}`;
 
     const reserved: Array<{ skuId: string; quantity: number }> = [];
     try {
@@ -108,7 +110,8 @@ export async function POST(request: Request) {
       throw error;
     }
 
-    const whatsappText = encodeURIComponent(`New Afm cart order ${orderNumber} · Total ₹${(subtotal + deliveryCharge).toFixed(2)}`);
+    refreshStorefront();
+    const whatsappText = encodeURIComponent(`New Avera Fashion Store order ${orderNumber} · Total ₹${(subtotal + deliveryCharge).toFixed(2)}`);
     return NextResponse.json({
       success: true,
       data: {
@@ -116,7 +119,7 @@ export async function POST(request: Request) {
         status: "placed",
         total: subtotal + deliveryCharge,
         whatsappUrl: settings.whatsappNotificationsEnabled
-          ? `https://wa.me/919207104571?text=${whatsappText}`
+          ? `https://wa.me/${site.whatsapp}?text=${whatsappText}`
           : null,
       },
       statusCode: 201,

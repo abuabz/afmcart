@@ -301,10 +301,10 @@ export default function AdminProducts() {
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Products</h1>
+          <h1 className="font-display text-2xl uppercase text-avera-ink">Products</h1>
           <p className="text-slate-500 mt-1">Manage your store products and inventory.</p>
         </div>
-        <button onClick={openAddModal} className="bg-indigo-500 hover:bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-bold flex items-center shadow-lg shadow-indigo-500/30 transition-all">
+        <button onClick={openAddModal} className="bg-avera-ink hover:bg-black text-white px-5 py-2.5 rounded-xl font-bold flex items-center shadow-lg shadow-black/10 transition-all">
           <Plus className="w-5 h-5 mr-2" />
           Add Product
         </button>
@@ -326,7 +326,7 @@ export default function AdminProducts() {
               {loading ? (
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center text-slate-400">
-                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-indigo-500" />
+                    <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-avera-ink" />
                     Loading products...
                   </td>
                 </tr>
@@ -343,7 +343,7 @@ export default function AdminProducts() {
                       <button onClick={() => openVariantModal(prod)} title="Add another variant of this product" className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors">
                         <Plus className="w-4 h-4" />
                       </button>
-                      <button onClick={() => openEditModal(prod)} title="Edit" className="p-2 text-slate-400 hover:text-indigo-500 hover:bg-indigo-50 rounded-lg transition-colors">
+                      <button onClick={() => openEditModal(prod)} title="Edit" className="p-2 text-slate-400 hover:text-black hover:bg-avera-cream rounded-lg transition-colors">
                         <Edit className="w-4 h-4" />
                       </button>
                       <button onClick={() => handleDelete(prod._id)} title="Delete" className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
@@ -376,7 +376,7 @@ export default function AdminProducts() {
                           <p className="text-sm font-bold text-slate-900">
                             {prod.M06_product_sku_name}
                             {prod.variant_label && (
-                              <span className="ml-2 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-semibold align-middle">{prod.variant_label}</span>
+                              <span className="ml-2 px-2 py-0.5 rounded-full bg-avera-cream text-avera-ink text-[11px] font-semibold align-middle">{prod.variant_label}</span>
                             )}
                           </p>
                           <p className="text-xs text-slate-500">{prod.M06_sku}</p>
@@ -402,7 +402,7 @@ export default function AdminProducts() {
                           <p className="text-sm font-bold text-slate-900 flex items-center gap-2">
                             <ChevronRight className={`w-4 h-4 text-slate-400 transition-transform ${open ? "rotate-90" : ""}`} />
                             {first.M06_product_sku_name}
-                            <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-semibold">{group.items.length} variants</span>
+                            <span className="px-2 py-0.5 rounded-full bg-avera-cream text-avera-ink text-[11px] font-semibold">{group.items.length} variants</span>
                           </p>
                           <p className="text-xs text-slate-500 ml-6">Click to {open ? "hide" : "view"} all variants</p>
                         </td>
@@ -472,7 +472,7 @@ export default function AdminProducts() {
             
             <div className="p-6 overflow-y-auto space-y-8">
               {parentProduct && (
-                <div className="rounded-2xl bg-indigo-50 border border-indigo-100 px-4 py-3 text-sm text-indigo-800">
+                <div className="rounded-2xl bg-avera-cream border border-avera-sand px-4 py-3 text-sm text-avera-ink">
                   Adding another version of <b>{parentProduct.name}</b>. Give it its own SKU, price, stock and variant values below.
                   If the original product has no variant value yet, edit it too so shoppers can pick between them.
                 </div>
@@ -521,11 +521,11 @@ export default function AdminProducts() {
                             return { ...prev, gallery: newGallery };
                           });
                         }}
-                        className="relative w-32 h-32 shrink-0 rounded-2xl border-2 border-slate-200 overflow-hidden group cursor-grab active:cursor-grabbing hover:border-indigo-400 transition-colors"
+                        className="relative w-32 h-32 shrink-0 rounded-2xl border-2 border-slate-200 overflow-hidden group cursor-grab active:cursor-grabbing hover:border-avera-ink transition-colors"
                       >
                         <img src={img} alt={`Gallery ${index}`} className="w-full h-full object-cover pointer-events-none" />
                         {index === 0 && (
-                          <div className="absolute top-0 left-0 w-full bg-indigo-500 text-white text-[10px] font-bold text-center py-1">COVER</div>
+                          <div className="absolute top-0 left-0 w-full bg-avera-ink text-white text-[10px] font-bold text-center py-1">COVER</div>
                         )}
                         <button 
                           onClick={() => removeImage(index)}
@@ -550,7 +550,7 @@ export default function AdminProducts() {
                       value={formData.product_name}
                       onChange={(e) => setFormData({...formData, product_name: e.target.value})}
                       placeholder="e.g. Wooden Learning Set"
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900"
                     />
                   </div>
                   
@@ -560,7 +560,7 @@ export default function AdminProducts() {
                       value={formData.category_id}
                       disabled={!!parentProduct}
                       onChange={(e) => setFormData({...formData, category_id: e.target.value})}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900 disabled:opacity-60"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900 disabled:opacity-60"
                     >
                       <option value="">Select a Category</option>
                       {categories.map(c => <option key={c._id} value={c._id}>{c.M04_category_name}</option>)}
@@ -574,7 +574,7 @@ export default function AdminProducts() {
                       value={formData.sku}
                       onChange={(e) => setFormData({...formData, sku: e.target.value})}
                       placeholder="e.g. SKU-1234"
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900"
                     />
                   </div>
 
@@ -585,7 +585,7 @@ export default function AdminProducts() {
                       value={formData.quantity}
                       onChange={(e) => setFormData({...formData, quantity: e.target.value})}
                       placeholder="0"
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900"
                     />
                   </div>
 
@@ -596,7 +596,7 @@ export default function AdminProducts() {
                       value={formData.price}
                       onChange={(e) => setFormData({...formData, price: e.target.value})}
                       placeholder="e.g. 15000"
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900"
                     />
                   </div>
 
@@ -607,7 +607,7 @@ export default function AdminProducts() {
                       value={formData.mrp}
                       onChange={(e) => setFormData({...formData, mrp: e.target.value})}
                       placeholder="e.g. 18000"
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900"
                     />
                   </div>
                 </div>
@@ -619,8 +619,8 @@ export default function AdminProducts() {
                   value={formData.description}
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
                   rows={3}
-                  placeholder="Describe this gift, toy, or jewellery item..."
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900 resize-none"
+                  placeholder="Describe the fabric, fit and occasion..."
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900 resize-none"
                 ></textarea>
               </div>
 
@@ -654,13 +654,13 @@ export default function AdminProducts() {
                         value={v.name}
                         onChange={(e) => updateVariant(index, "name", e.target.value)}
                         placeholder="Option (e.g. Color)"
-                        className="w-1/2 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900"
+                        className="w-1/2 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900"
                       />
                       <input
                         value={v.value}
                         onChange={(e) => updateVariant(index, "value", e.target.value)}
                         placeholder="Value (e.g. Red)"
-                        className="w-1/2 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900"
+                        className="w-1/2 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900"
                       />
                       <button
                         type="button"
@@ -683,7 +683,7 @@ export default function AdminProducts() {
                   </div>
                   <button 
                     onClick={addSpec}
-                    className="px-4 py-2 bg-indigo-50 text-indigo-600 rounded-xl text-sm font-bold hover:bg-indigo-100 transition-colors flex items-center"
+                    className="px-4 py-2 bg-avera-cream text-avera-ink rounded-xl text-sm font-bold hover:bg-avera-cream transition-colors flex items-center"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add Spec
@@ -703,14 +703,14 @@ export default function AdminProducts() {
                           value={spec.key}
                           onChange={(e) => updateSpec(index, "key", e.target.value)}
                           placeholder="Key (e.g. Gears)"
-                          className="w-1/3 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900 text-sm"
+                          className="w-1/3 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900 text-sm"
                         />
                         <input
                           type="text"
                           value={spec.value}
                           onChange={(e) => updateSpec(index, "value", e.target.value)}
                           placeholder="Value (e.g. 21 Speed)"
-                          className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900 text-sm"
+                          className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900 text-sm"
                         />
                         <button 
                           onClick={() => removeSpec(index)}
@@ -733,7 +733,7 @@ export default function AdminProducts() {
                   </div>
                   <button 
                     onClick={addFeature}
-                    className="px-4 py-2 bg-indigo-50 text-indigo-600 rounded-xl text-sm font-bold hover:bg-indigo-100 transition-colors flex items-center"
+                    className="px-4 py-2 bg-avera-cream text-avera-ink rounded-xl text-sm font-bold hover:bg-avera-cream transition-colors flex items-center"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add Feature
@@ -753,7 +753,7 @@ export default function AdminProducts() {
                           value={feature}
                           onChange={(e) => updateFeature(index, e.target.value)}
                           placeholder="Feature (e.g. Dual Disc Brakes)"
-                          className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none text-slate-900 text-sm"
+                          className="flex-1 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun outline-none text-slate-900 text-sm"
                         />
                         <button 
                           onClick={() => removeFeature(index)}
@@ -776,7 +776,7 @@ export default function AdminProducts() {
               <button 
                 onClick={handleSave} 
                 disabled={isSaving}
-                className="px-5 py-2.5 rounded-xl font-bold text-white bg-indigo-500 hover:bg-indigo-600 flex items-center transition-colors disabled:opacity-70"
+                className="px-5 py-2.5 rounded-xl font-bold text-white bg-avera-ink hover:bg-black flex items-center transition-colors disabled:opacity-70"
               >
                 {isSaving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 {editingId ? "Save Changes" : "Create Product"}

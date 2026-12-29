@@ -10,7 +10,18 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			display: ['var(--font-display)', 'Arial Black', 'sans-serif'],
+  			serif: ['var(--font-serif)', 'Georgia', 'serif']
+  		},
   		colors: {
+  			avera: {
+  				ink: '#2d2d2d',
+  				sun: '#ffc800',
+  				sand: '#e6e3d8',
+  				cream: '#f3f1ea',
+  				honey: '#ffe9c2'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -83,11 +94,18 @@ const config: Config = {
   				to: {
   					height: '0'
   				}
+  			},
+  			marquee: {
+  				to: {
+  					transform: 'translateX(-50%)'
+  				}
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			marquee: 'marquee 40s linear infinite',
+  			'spin-slow': 'spin 18s linear infinite'
   		}
   	}
   },

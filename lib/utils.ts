@@ -14,3 +14,8 @@ export function normalizeImageUrl(url?: string | null): string {
   }
   return url
 }
+
+// Digits of an Indian mobile number, also when it is pasted as "+91 98765 43210" or "098765 43210"
+export function mobileDigits(text: string) {
+  return text.replace(/\D/g, "").replace(/^(?:91|0)(?=\d{10})/, "").slice(0, 10)
+}

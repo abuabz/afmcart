@@ -22,11 +22,10 @@ export function Toast({ message, type = "success", onClose }: ToastProps) {
   return (
     <div
       className={cn(
-        "fixed top-4 left-1/2 transform -translate-x-1/2 z-[100] px-6 py-4 rounded-lg shadow-lg flex items-center space-x-3 animate-in slide-in-from-top-2 duration-300",
+        "fixed top-4 left-1/2 transform -translate-x-1/2 z-[100] w-max max-w-[calc(100vw-2rem)] px-6 py-3.5 rounded-full text-sm shadow-xl flex items-center space-x-3 animate-in slide-in-from-top-2 duration-300",
         {
-          "bg-green-500 text-white": type === "success",
-          "bg-red-500 text-white": type === "error",
-          "bg-blue-500 text-white": type === "info",
+          "bg-avera-ink text-white": type !== "error",
+          "bg-red-600 text-white": type === "error",
         },
       )}
     >

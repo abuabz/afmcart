@@ -9,6 +9,7 @@ import {
   normalizeVariants,
   setSkuVariants,
 } from "@/lib/backend/products/variants";
+import { refreshStorefront } from "@/lib/backend/storefront/catalog";
 
 export async function POST(request: Request) {
   try {
@@ -95,6 +96,7 @@ export async function POST(request: Request) {
       await ProductSKUImage.insertMany(imageDocs);
     }
 
+    refreshStorefront();
     return NextResponse.json({ success: true, message: "Product created successfully", data: newSKU }, { status: 201 });
   } catch (error: any) {
     const status = error instanceof VariantError ? 400 : 500;

@@ -1,13 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Header from "@/components/light-header";
-import Footer from "@/components/footer";
+import LegalPage from "@/components/legal-page";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: `Privacy policy | ${site.fullName}`,
+};
 
 const sections = [
   {
     title: "1. Information we collect",
     paragraphs: [
       "When you place an order, we collect the details needed to process and deliver it, such as your name, mobile number, email if provided, delivery address, pincode, and the products and quantities ordered.",
-      "If you contact us through the contact form, your submitted message and the contact details you choose to provide are passed to WhatsApp to open a conversation with our store. Guest order tracking uses the mobile number and pincode entered on the tracking page.",
+      "If you contact us through the contact form, your submitted message and the contact details you choose to provide are passed to WhatsApp to open a conversation with our store. If you subscribe to updates, we keep the email address you enter. Guest order tracking uses the mobile number and pincode entered on the tracking page.",
     ],
   },
   {
@@ -27,7 +32,7 @@ const sections = [
   {
     title: "4. Browser storage and cookies",
     paragraphs: [
-      "The shopping cart is saved in your browser so it remains available as you navigate the store. Essential cookies may be used for administrative sign-in and site operation. Clearing browser storage or cookies may remove saved cart contents or sign you out.",
+      "The shopping cart and your saved items are kept in your browser so they remain available as you navigate the store. Essential cookies may be used for administrative sign-in and site operation. Clearing browser storage or cookies may remove saved cart contents and saved items, or sign you out.",
     ],
   },
   {
@@ -46,7 +51,7 @@ const sections = [
   {
     title: "7. Children’s privacy",
     paragraphs: [
-      "Our products may be intended for children, but orders should be placed by a parent, guardian, or other adult. We do not knowingly seek personal information directly from children.",
+      "Orders should be placed by an adult. We do not knowingly seek personal information directly from children.",
     ],
   },
   {
@@ -59,34 +64,14 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <Header />
-      <main className="mx-auto max-w-4xl px-5 pb-20 pt-32 sm:px-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-green-800">Afm Cart · Legal</p>
-        <h1 className="mt-3 text-4xl font-black text-slate-950 sm:text-5xl">Privacy Policy</h1>
-        <p className="mt-3 text-sm text-slate-500">Last updated: November 6, 2026</p>
-        <p className="mt-6 max-w-3xl text-base leading-7 text-slate-600">This policy describes how Afm Cart handles information when you browse the store, place an order, contact us, or check an order’s status.</p>
-
-        <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">
-          {sections.map((section) => (
-            <section key={section.title} className="py-6">
-              <h2 className="text-lg font-extrabold text-slate-950">{section.title}</h2>
-              {section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-7 text-slate-600">{paragraph}</p>)}
-            </section>
-          ))}
-          <section className="py-6">
-            <h2 className="text-lg font-extrabold text-slate-950">9. Contact us</h2>
-            <p className="mt-3 text-sm leading-7 text-slate-600">For privacy questions or requests, contact Afm Cart:</p>
-            <ul className="mt-3 space-y-2 text-sm text-slate-700">
-              <li>Email: <a className="font-semibold text-green-800 hover:underline" href="mailto:afmcarts@gmail.com">afmcarts@gmail.com</a></li>
-              <li>Phone: <a className="font-semibold text-green-800 hover:underline" href="tel:+919207104571">+91 92071 04571</a></li>
-              <li>Address: Valiyora, Vengara, Malappuram, Kerala</li>
-            </ul>
-          </section>
-        </div>
-        <p className="mt-8 text-sm text-slate-500">For store rules and order terms, read our <Link href="/terms" className="font-semibold text-green-800 hover:underline">Terms and Conditions</Link>.</p>
-      </main>
-      <Footer />
-    </div>
+    <LegalPage
+      title="Privacy policy"
+      updated="December 29, 2026"
+      intro={`This policy describes how ${site.fullName} handles information when you browse the store, place an order, contact us, or check an order’s status.`}
+      sections={sections}
+      contactNote="For privacy questions or requests, contact us:"
+    >
+      For store rules and order terms, read our <Link href="/terms">Terms and Conditions</Link>.
+    </LegalPage>
   );
 }

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/backend/db";
+import { Product } from "@/lib/backend/models/product.model";
 import { ProductCategory } from "@/lib/backend/models/productCategory.model";
+import { ProductSKU } from "@/lib/backend/models/productSKU.model";
 
 function cleanUrl(url?: string | null): string | null {
   if (!url) return null;
@@ -11,29 +13,21 @@ export async function GET() {
   try {
     await connectDB();
     const categories = await ProductCategory.find({ M04_deleted_at: null }).lean();
-    
-    const { Product } = await import("@/lib/backend/models/product.model");
-    const { ProductSKU } = await import("@/lib/backend/models/productSKU.model");
-    
-    const categoriesWithCounts = await Promise.all(
-      categories.map(async (cat) => {
-        // Find all base products for this category
-        const products = await Product.find({ M05_M04_product_category: cat._id, M05_deleted_at: null }, '_id');
-        const productIds = products.map(p => p._id);
-        
-        // Count all SKUs belonging to these products
-        const count = await ProductSKU.countDocuments({ 
-          M06_M05_product_id: { $in: productIds }, 
-          M06_deleted_at: null 
-        });
-        
-        return {
-          ...cat,
-          M04_image: cleanUrl(cat.M04_image),
-          productCount: count
-        };
-      })
-    );
+    const [products, skuCounts] = await Promise.all([
+      Product.find({ M05_deleted_at: null }).select("M05_M04_product_category").lean(),
+      ProductSKU.aggregate([{ $match: { M06_deleted_at: null } }, { $group: { _id: "$M06_M05_product_id", count: { $sum: 1 } } }]),
+    ]);
+    const countByProduct = new Map(skuCounts.map((row) => [String(row._id), row.count as number]));
+    const countByCategory = new Map<string, number>();
+    for (const product of products as any[]) {
+      const key = String(product.M05_M04_product_category);
+      countByCategory.set(key, (countByCategory.get(key) ?? 0) + (countByProduct.get(String(product._id)) ?? 0));
+    }
+    const categoriesWithCounts = categories.map((cat) => ({
+      ...cat,
+      M04_image: cleanUrl(cat.M04_image),
+      productCount: countByCategory.get(String(cat._id)) ?? 0,
+    }));
 
     return NextResponse.json({
       success: true,

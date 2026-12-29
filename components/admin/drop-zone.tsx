@@ -17,7 +17,7 @@ export function DropZone({ onFiles, multiple = false, disabled, className = "", 
 
   return (
     <div
-      className={`${className} ${active ? "ring-2 ring-indigo-500 ring-offset-2 bg-indigo-50/50" : ""} transition-all`}
+      className={`${className} ${active ? "ring-2 ring-avera-sun ring-offset-2 bg-avera-cream" : ""} transition-all`}
       onDragOver={(e) => {
         if (!hasFiles(e)) return
         e.preventDefault()

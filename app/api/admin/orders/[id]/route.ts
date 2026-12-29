@@ -4,6 +4,7 @@ import { z } from "zod";
 import { connectDB } from "@/lib/backend/db";
 import { CustomerOrder, customerOrderStatuses } from "@/lib/backend/models/customerOrder.model";
 import { ProductSKU } from "@/lib/backend/models/productSKU.model";
+import { refreshStorefront } from "@/lib/backend/storefront/catalog";
 
 const updateInput = z.object({
   status: z.enum(customerOrderStatuses),
@@ -38,6 +39,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         ProductSKU.updateOne({ _id: item.skuId }, { $inc: { M06_quantity: item.quantity } })
       ));
     }
+    refreshStorefront(); // Cancelling puts items back in stock
     return NextResponse.json({ success: true, data: order });
   } catch {
     return NextResponse.json({ success: false, message: "Could not update order status." }, { status: 500 });
