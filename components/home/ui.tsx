@@ -38,7 +38,7 @@ export function LetsTalk({ className }: { className?: string }) {
     <Link
       href="/contact"
       className={cn(
-        "inline-flex h-[50px] w-fit items-center gap-3 rounded-full bg-avera-sand pl-4 pr-2 text-sm font-medium text-avera-ink transition-colors hover:bg-white",
+        "inline-flex h-[50px] w-fit items-center gap-3 rounded-full bg-avera-sand pl-4 pr-2 text-sm font-medium text-avera-ink transition-colors hover:bg-avera-cream",
         className,
       )}
     >
@@ -67,8 +67,8 @@ export function ThumbStack({ images, className }: { images: string[]; className?
 
 export function SeasonPill({ title, note, className }: { title: string; note: string; className?: string }) {
   return (
-    <div className={cn("flex items-center gap-2.5 rounded-full bg-white py-2 pl-2 pr-5 shadow-lg shadow-black/10", className)}>
-      <ThumbStack images={["/home/hero-left.webp", "/home/look-2.webp"]} className="border-white" />
+    <div className={cn("flex items-center gap-2.5 rounded-full bg-avera-cream py-2 pl-2 pr-5 shadow-lg shadow-black/10", className)}>
+      <ThumbStack images={["/home/hero-left.webp", "/home/look-2.webp"]} className="border-avera-cream" />
       <span className="leading-tight">
         <span className="block text-sm font-semibold text-avera-ink">{title}</span>
         <span className="block text-[11px] text-neutral-500">{note}</span>

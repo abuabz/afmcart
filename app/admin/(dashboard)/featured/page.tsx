@@ -105,18 +105,18 @@ export default function FeaturedProducts() {
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-avera-cream rounded-2xl shadow-sm border border-avera-sand overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+              <tr className="bg-avera-linen text-slate-500 text-xs uppercase tracking-wider">
                 <th className="px-6 py-4 font-medium">Image</th>
                 <th className="px-6 py-4 font-medium">Product Name</th>
                 <th className="px-6 py-4 font-medium">Price</th>
                 <th className="px-6 py-4 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-avera-sand">
               {loading ? (
                 <tr>
                   <td colSpan={4} className="px-6 py-12 text-center text-slate-400">
@@ -135,9 +135,9 @@ export default function FeaturedProducts() {
                   const prod = item.P01_M06_product_id
                   if (!prod) return null
                   return (
-                    <tr key={item._id} className="hover:bg-slate-50/50 transition-colors">
+                    <tr key={item._id} className="hover:bg-avera-linen/50 transition-colors">
                       <td className="px-6 py-3">
-                        <div className="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden border border-slate-200 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-lg bg-avera-linen overflow-hidden border border-avera-sand flex items-center justify-center">
                           {prod.M06_thumbnail_image ? (
                             <img src={prod.M06_thumbnail_image} alt={prod.M06_product_sku_name} className="w-full h-full object-cover" />
                           ) : (
@@ -170,10 +170,10 @@ export default function FeaturedProducts() {
       {/* Select Products Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col">
-            <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 shrink-0">
+          <div className="bg-avera-cream rounded-3xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col">
+            <div className="px-6 py-4 border-b border-avera-sand flex justify-between items-center bg-avera-linen/50 shrink-0">
               <h2 className="text-xl font-bold text-slate-900">Select Product to Feature</h2>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-700 bg-white rounded-full p-1 border border-slate-200 transition-colors">
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-700 bg-avera-cream rounded-full p-1 border border-avera-sand transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -184,11 +184,11 @@ export default function FeaturedProducts() {
                   All products are already featured, or you have no products yet!
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-avera-sand">
                   {availableProducts.map((prod) => (
-                    <div key={prod._id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition-colors">
+                    <div key={prod._id} className="p-4 flex items-center justify-between hover:bg-avera-linen transition-colors">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden border border-slate-200 shrink-0">
+                        <div className="w-12 h-12 rounded-lg bg-avera-linen overflow-hidden border border-avera-sand shrink-0">
                           {prod.M06_thumbnail_image && (
                             <img src={prod.M06_thumbnail_image} alt={prod.M06_product_sku_name} className="w-full h-full object-cover" />
                           )}
@@ -201,7 +201,7 @@ export default function FeaturedProducts() {
                       <button
                         onClick={() => handleAddFeatured(prod._id)}
                         disabled={isAdding === prod._id}
-                        className="px-4 py-2 bg-avera-cream text-avera-ink font-bold text-sm rounded-xl hover:bg-avera-cream transition-colors disabled:opacity-50"
+                        className="px-4 py-2 bg-avera-linen text-avera-ink font-bold text-sm rounded-xl hover:bg-avera-linen transition-colors disabled:opacity-50"
                       >
                         {isAdding === prod._id ? <Loader2 className="w-4 h-4 animate-spin" /> : "Add"}
                       </button>

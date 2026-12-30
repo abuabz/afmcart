@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-const FIELD = "w-full rounded-2xl bg-white px-4 text-base text-avera-ink outline-none ring-1 ring-neutral-300 transition-shadow placeholder:text-neutral-500 focus:ring-2 focus:ring-avera-ink";
+const FIELD = "w-full rounded-2xl bg-avera-cream px-4 text-base text-avera-ink outline-none ring-1 ring-neutral-300 transition-shadow placeholder:text-neutral-500 focus:ring-2 focus:ring-avera-ink";
 
 type Props = { id: string; label: string; hint?: React.ReactNode; className?: string };
 

@@ -32,7 +32,7 @@ export default function AdminLayout({
   }, [pathname])
 
   return (
-    <div className="flex h-dvh bg-slate-50 overflow-hidden">
+    <div className="flex h-dvh bg-avera-linen overflow-hidden">
       {/* Mobile backdrop */}
       {sidebarOpen && (
         <div className="fixed inset-0 bg-slate-900/60 z-30 lg:hidden" onClick={() => setSidebarOpen(false)} />
@@ -106,7 +106,7 @@ export default function AdminLayout({
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col h-dvh overflow-hidden">
         {/* Top Header */}
-        <header className="h-16 sm:h-20 bg-white/70 backdrop-blur-md border-b border-slate-200 flex items-center justify-between gap-3 px-4 sm:px-8 shadow-sm z-10 sticky top-0 shrink-0">
+        <header className="h-16 sm:h-20 bg-avera-cream/70 backdrop-blur-md border-b border-avera-sand flex items-center justify-between gap-3 px-4 sm:px-8 shadow-sm z-10 sticky top-0 shrink-0">
           <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-black" aria-label="Open menu">
             <Menu className="w-6 h-6" />
           </button>
@@ -115,14 +115,14 @@ export default function AdminLayout({
             <input 
               type="text" 
               placeholder="Search anything..." 
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-100 text-slate-900 placeholder:text-slate-400 border-none rounded-xl focus:ring-2 focus:ring-avera-sun outline-none transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-avera-linen text-slate-900 placeholder:text-slate-400 border-none rounded-xl focus:ring-2 focus:ring-avera-sun outline-none transition-all"
             />
           </div>
           
           <div className="flex items-center space-x-3 sm:space-x-6">
             <button className="relative p-2 text-slate-400 hover:text-black transition-colors">
               <Bell className="w-6 h-6" />
-              <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+              <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-avera-cream"></span>
             </button>
             <div className="h-10 w-10 shrink-0 rounded-full bg-gradient-to-tr from-avera-sun to-avera-honey shadow-lg flex items-center justify-center text-avera-ink font-bold">
               AD
@@ -131,7 +131,7 @@ export default function AdminLayout({
         </header>
 
         {/* Dynamic Page Content */}
-        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-avera-cream/50 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-avera-linen/50 p-4 sm:p-6 lg:p-8">
           {children}
         </main>
       </div>

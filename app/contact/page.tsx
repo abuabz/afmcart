@@ -29,18 +29,18 @@ const QUESTIONS = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header />
       <main className="overflow-x-clip">
         <PageHero title="Let’s talk" intro="A question about a dress, a size, a colour or a delivery? Call, message or drop in, and we will help you find the right one.">
           <a href={site.phoneHref} className="group inline-flex h-[52px] items-center gap-6 rounded-full bg-avera-ink pl-7 pr-1.5 text-sm text-white transition-colors hover:bg-black">Call now <ArrowCircle /></a>
-          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="inline-flex h-[52px] items-center gap-2.5 rounded-full bg-white px-7 text-sm font-medium transition-colors hover:bg-avera-honey"><MessageCircle className="h-4 w-4" /> WhatsApp us</a>
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" className="inline-flex h-[52px] items-center gap-2.5 rounded-full bg-avera-cream px-7 text-sm font-medium ring-1 ring-avera-ink transition-colors hover:bg-avera-honey"><MessageCircle className="h-4 w-4" /> WhatsApp us</a>
         </PageHero>
 
         <section aria-label="Ways to reach us" className="mx-auto grid max-w-[1440px] grid-cols-2 gap-3 px-3 pt-3 md:gap-4 md:px-8 md:pt-4 lg:grid-cols-4">
           {CHANNELS.map(({ icon: Icon, title, detail, note, href }, index) => (
-            <a key={title} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} {...reveal("up", index * 70)} className="group flex min-h-[190px] flex-col rounded-[24px] bg-avera-cream p-5 md:p-7">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white group-hover:bg-avera-sun"><Icon className="h-5 w-5" strokeWidth={1.75} /></span>
+            <a key={title} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} {...reveal("up", index * 70)} className="group flex min-h-[190px] flex-col rounded-[24px] bg-avera-linen p-5 md:p-7">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-avera-cream group-hover:bg-avera-sun"><Icon className="h-5 w-5" strokeWidth={1.75} /></span>
               <span className="mt-auto pt-6 text-xs text-neutral-600">{title}</span>
               <span className="mt-1 break-words text-[15px] font-semibold leading-snug [word-spacing:0.12em] md:text-lg">{detail}</span>
               <span className="mt-1.5 text-xs leading-relaxed text-neutral-600">{note}</span>
@@ -65,7 +65,7 @@ export default function ContactPage() {
             <div className="p-7 md:p-10">
               <h2 className="font-display text-2xl uppercase md:text-3xl">Visit the store</h2>
               <p className="mt-3 text-sm leading-[1.9] text-white/75">{site.fullName}<br />{site.locality}, Malappuram, Kerala {site.postalCode}</p>
-              <a href={site.mapLink} target="_blank" rel="noreferrer" className="group mt-6 inline-flex h-[52px] items-center gap-6 rounded-full bg-white pl-7 pr-1.5 text-sm text-avera-ink">Get directions <ArrowCircle /></a>
+              <a href={site.mapLink} target="_blank" rel="noreferrer" className="group mt-6 inline-flex h-[52px] items-center gap-6 rounded-full bg-avera-cream pl-7 pr-1.5 text-sm text-avera-ink">Get directions <ArrowCircle /></a>
             </div>
           </div>
         </section>
@@ -77,7 +77,7 @@ export default function ContactPage() {
               <details key={question} className="group border-b border-neutral-300">
                 <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-base font-semibold md:text-lg [&::-webkit-details-marker]:hidden">
                   {question}
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-avera-cream group-open:bg-avera-sun"><Plus className="h-4 w-4 group-open:hidden" /><Minus className="hidden h-4 w-4 group-open:block" /></span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-avera-linen group-open:bg-avera-sun"><Plus className="h-4 w-4 group-open:hidden" /><Minus className="hidden h-4 w-4 group-open:block" /></span>
                 </summary>
                 <p className="max-w-xl pb-6 text-sm leading-[1.9] text-neutral-600">{answer}</p>
               </details>

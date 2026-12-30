@@ -57,7 +57,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="overflow-x-clip bg-white px-3 pb-28 pt-12 md:pb-6 md:px-8 md:pt-16">
+    <footer className="overflow-x-clip bg-avera-cream px-3 pb-28 pt-12 md:pb-6 md:px-8 md:pt-16">
       <div className="relative isolate mx-auto max-w-[1376px] overflow-hidden rounded-[28px] bg-avera-ink text-white md:rounded-[40px]">
         <div className="relative z-20 grid grid-cols-2 gap-x-6 gap-y-10 px-6 pt-12 md:px-16 md:pt-28 lg:grid-cols-[1fr_1fr_2.2fr_1.9fr]">
           <FooterLinks title="Product" links={productLinks} />
@@ -102,10 +102,10 @@ export default function Footer() {
         <div className="relative z-0 mt-8 h-[300px] sm:h-[420px] lg:mt-0 lg:h-[330px]">
           <Image
             {...move({ y: 90 })}
-            sizes="(max-width: 1024px) 240px, 490px"
-            src="/home/model-footer.webp"
+            sizes="(max-width: 1024px) 245px, 500px"
+            src="/home/model-footer-red.webp"
             alt=""
-            width={798}
+            width={814}
             height={1400}
             className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 lg:h-[860px] lg:translate-y-[170px]"
           />
@@ -113,7 +113,7 @@ export default function Footer() {
           <svg viewBox={AVERA_VIEWBOX} aria-hidden="true" {...move({ y: 50 })} className="absolute inset-x-[3%] bottom-0 z-10 w-[94%]">
             <defs>
               <linearGradient id="avera-footer-fade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0.45" stopColor="#f3f1ea" />
+                <stop offset="0.45" stopColor="#fff8e5" />
                 <stop offset="1" stopColor="#8b8a88" />
               </linearGradient>
             </defs>

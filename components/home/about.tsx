@@ -33,7 +33,7 @@ export default function About({ product }: { product?: StoreProduct }) {
         <div {...move({ rotate: 3, y: -30 })} className="absolute -inset-x-6 top-[40%] -z-10 lg:top-[56%]">
         <Marquee
           text={site.marquee}
-          className="-rotate-3 bg-avera-sun py-4 text-2xl text-avera-ink md:text-[32px] lg:py-6"
+          className="-rotate-3 bg-avera-cream py-4 text-2xl text-avera-ink md:text-[32px] lg:py-6"
           separator={<span className="mx-5 translate-y-2 text-5xl leading-none">*</span>}
         />
         </div>
@@ -45,8 +45,8 @@ export default function About({ product }: { product?: StoreProduct }) {
         >
           <Image {...move({ rotate: -14, x: 40 })} src="/home/about-back.webp" alt="" fill sizes="390px" className="-translate-x-6 rotate-[7deg] rounded-[24px] object-cover transition-transform duration-500 group-hover:rotate-[10deg]" />
           <Image {...move({ rotate: 4, y: 24 })} src="/home/about-front.webp" alt="Woman in a yellow embroidered kaftan set" fill sizes="390px" className="rounded-[24px] object-cover object-top" />
-          <ArrowCircle className="absolute right-4 top-4 h-[52px] w-[52px] bg-white" />
-          <span aria-hidden="true" className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-avera-cream px-3 py-1.5 text-xs text-avera-ink">
+          <ArrowCircle className="absolute right-4 top-4 h-[52px] w-[52px] bg-avera-cream" />
+          <span aria-hidden="true" className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-avera-linen px-3 py-1.5 text-xs text-avera-ink">
             {["XS", "S", "M", "L", "XL"].map((size) => (
               <span key={size} className={`flex h-7 w-7 items-center justify-center rounded-full ${size === "M" ? "bg-avera-ink text-white" : ""}`}>{size}</span>
             ))}

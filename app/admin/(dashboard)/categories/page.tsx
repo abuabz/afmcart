@@ -143,11 +143,11 @@ export default function AdminCategories() {
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="bg-avera-cream rounded-2xl shadow-sm border border-avera-sand overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+              <tr className="bg-avera-linen text-slate-500 text-xs uppercase tracking-wider">
                 <th className="px-6 py-4 font-medium">Image</th>
                 <th className="px-6 py-4 font-medium">Category Name</th>
                 <th className="px-6 py-4 font-medium">Products Count</th>
@@ -155,7 +155,7 @@ export default function AdminCategories() {
                 <th className="px-6 py-4 font-medium text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-avera-sand">
               {loading ? (
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center text-slate-400">
@@ -171,9 +171,9 @@ export default function AdminCategories() {
                 </tr>
               ) : (
                 categories.map((cat) => (
-                  <tr key={cat._id} className="hover:bg-slate-50/50 transition-colors">
+                  <tr key={cat._id} className="hover:bg-avera-linen/50 transition-colors">
                     <td className="px-6 py-3">
-                      <div className="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden border border-slate-200 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-lg bg-avera-linen overflow-hidden border border-avera-sand flex items-center justify-center">
                         {cat.M04_image ? (
                           <img src={cat.M04_image} alt={cat.M04_category_name} className="w-full h-full object-cover" />
                         ) : (
@@ -198,7 +198,7 @@ export default function AdminCategories() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
-                      <button onClick={() => openEditModal(cat)} className="p-2 text-slate-400 hover:text-black hover:bg-avera-cream rounded-lg transition-colors">
+                      <button onClick={() => openEditModal(cat)} className="p-2 text-slate-400 hover:text-black hover:bg-avera-linen rounded-lg transition-colors">
                         <Edit className="w-4 h-4" />
                       </button>
                       <button onClick={() => handleDelete(cat._id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
@@ -216,10 +216,10 @@ export default function AdminCategories() {
       {/* Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
-            <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+          <div className="bg-avera-cream rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
+            <div className="px-6 py-4 border-b border-avera-sand flex justify-between items-center bg-avera-linen/50">
               <h2 className="text-xl font-bold text-slate-900">{editingId ? "Edit Category" : "Add Category"}</h2>
-              <button onClick={closeModal} className="text-slate-400 hover:text-slate-700 bg-white rounded-full p-1 border border-slate-200 transition-colors">
+              <button onClick={closeModal} className="text-slate-400 hover:text-slate-700 bg-avera-cream rounded-full p-1 border border-avera-sand transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -228,7 +228,7 @@ export default function AdminCategories() {
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-slate-700">Category Image</label>
                 <DropZone onFiles={(f) => uploadFile(f[0])} className="flex items-center gap-4 rounded-2xl">
-                  <div className="w-20 h-20 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden relative">
+                  <div className="w-20 h-20 rounded-2xl bg-avera-linen border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden relative">
                     {catImage ? (
                       <>
                         <img src={catImage} alt="Preview" className="w-full h-full object-cover" />
@@ -243,7 +243,7 @@ export default function AdminCategories() {
                   
                   <button 
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-bold hover:bg-slate-50 hover:border-slate-300 transition-colors flex items-center"
+                    className="px-4 py-2 bg-avera-cream border border-avera-sand text-slate-700 rounded-xl text-sm font-bold hover:bg-avera-linen hover:border-slate-300 transition-colors flex items-center"
                   >
                     <Upload className="w-4 h-4 mr-2" />
                     Upload Image
@@ -265,13 +265,13 @@ export default function AdminCategories() {
                   value={catName}
                   onChange={(e) => setCatName(e.target.value)}
                   placeholder="e.g. Salwar Suits, Maxi Dresses, Co-ord Sets"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all text-slate-900"
+                  className="w-full px-4 py-3 bg-avera-linen border border-avera-sand rounded-xl focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all text-slate-900"
                 />
               </div>
             </div>
             
-            <div className="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-3">
-              <button onClick={closeModal} className="px-5 py-2.5 rounded-xl font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">
+            <div className="px-6 py-4 border-t border-avera-sand bg-avera-linen flex justify-end gap-3">
+              <button onClick={closeModal} className="px-5 py-2.5 rounded-xl font-bold text-slate-600 bg-avera-cream border border-avera-sand hover:bg-avera-linen transition-colors">
                 Cancel
               </button>
               <button 

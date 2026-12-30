@@ -103,13 +103,13 @@ export default function LightHeader({ hideOnMobile = false, hideTabs = false }: 
     return (
         <>
         {!hideTabs && <MobileTabBar />}
-        <header ref={headerRef} className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-white text-avera-ink ${hideOnMobile ? "hidden md:block" : ""}`}>
+        <header ref={headerRef} className={`fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-avera-cream text-avera-ink ${hideOnMobile ? "hidden md:block" : ""}`}>
             <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-5 md:px-10 lg:px-16">
                 <Link href="/" aria-label={`${site.fullName} home`} className="shrink-0">
                     <AveraLogo className="h-6 w-auto md:h-7" />
                 </Link>
 
-                <nav aria-label="Main" className="hidden h-[52px] items-center gap-7 rounded-full bg-neutral-100 px-9 lg:flex">
+                <nav aria-label="Main" className="hidden h-[52px] items-center gap-7 rounded-full bg-avera-linen px-9 lg:flex">
                     {navigation.map((item, index) => (
                         <Link
                             key={item.name}
@@ -130,7 +130,7 @@ export default function LightHeader({ hideOnMobile = false, hideTabs = false }: 
                             setIsMenuOpen(false)
                             setIsSearchOpen((open) => !open)
                         }}
-                        className="flex h-11 w-11 items-center justify-center rounded-full bg-neutral-100 transition-colors hover:bg-avera-sand md:h-[52px] md:w-[52px]"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-avera-linen transition-colors hover:bg-avera-sand md:h-[52px] md:w-[52px]"
                     >
                         {isSearchOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
                     </button>
@@ -161,7 +161,7 @@ export default function LightHeader({ hideOnMobile = false, hideTabs = false }: 
                             setIsSearchOpen(false)
                             setIsMenuOpen((open) => !open)
                         }}
-                        className="flex h-11 w-11 items-center justify-center rounded-full bg-neutral-100 md:h-[52px] md:w-[52px] lg:hidden"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-avera-linen md:h-[52px] md:w-[52px] lg:hidden"
                     >
                         {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                     </button>
@@ -169,8 +169,8 @@ export default function LightHeader({ hideOnMobile = false, hideTabs = false }: 
             </div>
 
             {isSearchOpen && (
-                <div className="absolute inset-x-4 top-[88px] mx-auto max-w-xl rounded-3xl bg-white p-4 shadow-2xl shadow-black/15 ring-1 ring-black/5 lg:left-auto lg:right-16 lg:w-[440px]">
-                    <form onSubmit={handleSearch} className="flex h-12 items-center rounded-full bg-avera-cream pl-5 pr-1">
+                <div className="absolute inset-x-4 top-[88px] mx-auto max-w-xl rounded-3xl bg-avera-cream p-4 shadow-2xl shadow-black/15 ring-1 ring-black/5 lg:left-auto lg:right-16 lg:w-[440px]">
+                    <form onSubmit={handleSearch} className="flex h-12 items-center rounded-full bg-avera-linen pl-5 pr-1">
                         <input
                             autoFocus
                             type="search"
@@ -200,7 +200,7 @@ export default function LightHeader({ hideOnMobile = false, hideTabs = false }: 
                                             closePanels()
                                             setSearchQuery("")
                                         }}
-                                        className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-avera-cream"
+                                        className="flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-avera-linen"
                                     >
                                         <StoreImage src={product.image} alt="" width={44} height={44} className="h-11 w-11 rounded-xl object-cover" />
                                         <span className="truncate text-sm font-medium">{product.name}</span>

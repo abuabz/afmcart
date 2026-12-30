@@ -53,11 +53,11 @@ export default function StoreSettingsPage() {
       </div>
 
       {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
-      {notice && <p role="status" className="rounded-lg border border-avera-sand bg-avera-cream px-4 py-3 text-sm text-avera-ink">{notice}</p>}
+      {notice && <p role="status" className="rounded-lg border border-avera-sand bg-avera-linen px-4 py-3 text-sm text-avera-ink">{notice}</p>}
 
-      <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
-        <div className="flex items-start gap-4 border-b border-slate-100 p-5 sm:p-6">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-avera-cream text-avera-ink"><Settings2 className="h-5 w-5" /></span>
+      <section className="overflow-hidden rounded-lg border border-avera-sand bg-avera-cream">
+        <div className="flex items-start gap-4 border-b border-avera-sand p-5 sm:p-6">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-avera-linen text-avera-ink"><Settings2 className="h-5 w-5" /></span>
           <div><h2 className="font-bold text-slate-950">Order handling</h2><p className="mt-1 text-sm leading-6 text-slate-600">Every checkout is saved in Orders. WhatsApp is an optional follow-up for your team, not the order database.</p></div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-5 p-5 sm:p-6">
@@ -66,11 +66,11 @@ export default function StoreSettingsPage() {
             <div><p className="font-semibold text-slate-900">Open WhatsApp after checkout</p><p className="mt-1 max-w-xl text-sm leading-6 text-slate-500">When enabled, customers can send the saved order number to the store in WhatsApp.</p></div>
           </div>
           <button type="button" role="switch" aria-checked={enabled} aria-label="Toggle WhatsApp follow-up" disabled={loading || saving} onClick={() => update(!enabled)} className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${enabled ? "bg-avera-ink" : "bg-slate-300"}`}>
-            <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${enabled ? "translate-x-6" : "translate-x-1"}`} />
+            <span className={`inline-block h-5 w-5 rounded-full bg-avera-cream shadow transition-transform ${enabled ? "translate-x-6" : "translate-x-1"}`} />
           </button>
         </div>
-        {loading && <div className="border-t border-slate-100 px-6 py-3 text-xs text-slate-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading settings</div>}
-        {saving && <div className="border-t border-slate-100 px-6 py-3 text-xs text-slate-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Saving</div>}
+        {loading && <div className="border-t border-avera-sand px-6 py-3 text-xs text-slate-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading settings</div>}
+        {saving && <div className="border-t border-avera-sand px-6 py-3 text-xs text-slate-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Saving</div>}
       </section>
     </div>
   );

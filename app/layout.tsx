@@ -19,7 +19,7 @@ const display = localFont({
 })
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fff8e5",
   colorScheme: "light",
 }
 

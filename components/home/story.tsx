@@ -21,9 +21,9 @@ export default function Story() {
   return (
     <section className="mx-auto grid max-w-[1440px] gap-3 px-3 py-16 md:px-8 lg:grid-cols-2 lg:py-24">
       <div className="relative h-[460px] overflow-hidden rounded-[32px] bg-avera-sand md:h-[600px] md:rounded-[44px]">
-        <span aria-hidden="true" {...move({ y: 130, rotate: -40 })} className="absolute left-[7%] top-[38%] h-20 w-16 rotate-12 bg-white" />
-        <span aria-hidden="true" {...move({ y: -90, rotate: 14 })} className="absolute left-[27%] top-[14%] h-52 w-20 -rotate-2 bg-white" />
-        <span aria-hidden="true" {...move({ y: 170, rotate: 24 })} className="absolute bottom-[16%] right-[14%] h-56 w-20 -rotate-[24deg] bg-white" />
+        <span aria-hidden="true" {...move({ y: 130, rotate: -40 })} className="absolute left-[7%] top-[38%] h-20 w-16 rotate-12 bg-avera-cream" />
+        <span aria-hidden="true" {...move({ y: -90, rotate: 14 })} className="absolute left-[27%] top-[14%] h-52 w-20 -rotate-2 bg-avera-cream" />
+        <span aria-hidden="true" {...move({ y: 170, rotate: 24 })} className="absolute bottom-[16%] right-[14%] h-56 w-20 -rotate-[24deg] bg-avera-cream" />
         <Image
           {...move({ y: 60, grow: 0.08 })}
           sizes="(max-width: 768px) 410px, 540px"

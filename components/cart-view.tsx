@@ -139,13 +139,13 @@ export default function CartView() {
   )
 
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header />
       <main className="mx-auto min-h-[70vh] max-w-[1440px] px-4 pt-[108px] md:px-10 md:pt-32">
         {!isReady ? (
           <div className="animate-pulse space-y-4" aria-label="Loading your cart" aria-busy="true">
-            <div className="h-11 w-1/2 rounded-xl bg-neutral-100" />
-            <div className="h-36 rounded-[24px] bg-neutral-100" />
+            <div className="h-11 w-1/2 rounded-xl bg-avera-linen" />
+            <div className="h-36 rounded-[24px] bg-avera-linen" />
           </div>
         ) : items.length === 0 ? (
           <>
@@ -155,12 +155,12 @@ export default function CartView() {
                 <h1 className="mt-3 font-display text-[8vw] uppercase leading-[1.08] md:text-5xl">Thank you for your order</h1>
                 <p className="mt-5 text-white/80">Order <strong className="text-white">{orderResult.orderNumber}</strong> · {formatPrice(orderResult.total)}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link href="/track-order" className="group inline-flex h-[52px] items-center gap-6 rounded-full bg-white pl-7 pr-1.5 text-sm text-avera-ink">Track order <ArrowCircle /></Link>
+                  <Link href="/track-order" className="group inline-flex h-[52px] items-center gap-6 rounded-full bg-avera-cream pl-7 pr-1.5 text-sm text-avera-ink">Track order <ArrowCircle /></Link>
                   {whatsappNotificationsEnabled && orderResult.whatsappUrl && <a href={orderResult.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex h-[52px] items-center rounded-full border border-white/35 px-7 text-sm hover:border-avera-sun hover:text-avera-sun">Notify us on WhatsApp</a>}
                 </div>
               </div>
             )}
-            <div className="flex flex-col items-center rounded-[28px] bg-avera-cream px-6 py-16 text-center md:rounded-[44px] md:py-24">
+            <div className="flex flex-col items-center rounded-[28px] bg-avera-linen px-6 py-16 text-center md:rounded-[44px] md:py-24">
               <span className="flex h-20 w-20 items-center justify-center rounded-full bg-avera-sun"><ShoppingBag className="h-8 w-8" strokeWidth={1.75} /></span>
               {orderResult ? <h2 className={EMPTY_TITLE}>Your cart is empty</h2> : <h1 className={EMPTY_TITLE}>Your cart is empty</h1>}
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-600">Find something you love in the shop, and it will wait for you here.</p>
@@ -178,18 +178,18 @@ export default function CartView() {
               <div className="grid gap-4 lg:gap-6">
                 <ul className="grid gap-3">
                   {items.map((item) => (
-                    <li key={`${item.id}-${JSON.stringify(item.variations)}`} className="flex gap-4 rounded-[24px] bg-avera-cream p-3 md:gap-6 md:p-4">
-                      <Link href={`/products/${item.id}`} className="relative h-[132px] w-[104px] shrink-0 overflow-hidden rounded-2xl bg-white md:h-[150px] md:w-[122px]">
+                    <li key={`${item.id}-${JSON.stringify(item.variations)}`} className="flex gap-4 rounded-[24px] bg-avera-linen p-3 md:gap-6 md:p-4">
+                      <Link href={`/products/${item.id}`} className="relative h-[132px] w-[104px] shrink-0 overflow-hidden rounded-2xl bg-avera-cream md:h-[150px] md:w-[122px]">
                         <StoreImage src={item.image || "/placeholder.svg"} alt="" fill sizes="122px" className="object-cover" />
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col py-1">
                         <div className="flex items-start justify-between gap-2">
                           <Link href={`/products/${item.id}`} className="line-clamp-2 text-[15px] font-semibold leading-snug md:text-lg">{item.name}</Link>
-                          <button type="button" onClick={() => removeFromCart(item.id, item.variations)} aria-label={`Remove ${item.name}`} className="-mr-1 -mt-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-white hover:text-[#c62828]"><Trash2 className="h-[18px] w-[18px]" strokeWidth={1.75} /></button>
+                          <button type="button" onClick={() => removeFromCart(item.id, item.variations)} aria-label={`Remove ${item.name}`} className="-mr-1 -mt-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-avera-cream hover:text-[#c62828]"><Trash2 className="h-[18px] w-[18px]" strokeWidth={1.75} /></button>
                         </div>
                         {!!item.variations?.length && <p className="mt-1 text-xs text-neutral-600 md:text-sm">{item.variations.map((option) => `${option.name}: ${option.value}`).join(", ")}</p>}
                         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-                          <div className="flex h-10 items-center rounded-full bg-white">
+                          <div className="flex h-10 items-center rounded-full bg-avera-cream">
                             <button type="button" aria-label={`Decrease quantity of ${item.name}`} disabled={item.quantity <= 1} onClick={() => updateQuantity(item.id, item.variations, item.quantity - 1)} className="flex h-full w-10 items-center justify-center disabled:opacity-30"><Minus className="h-3.5 w-3.5" /></button>
                             <span aria-live="polite" className="w-5 text-center text-sm font-semibold">{item.quantity}</span>
                             <button type="button" aria-label={`Increase quantity of ${item.name}`} disabled={item.quantity >= MAX_PER_ORDER} onClick={() => updateQuantity(item.id, item.variations, item.quantity + 1)} className="flex h-full w-10 items-center justify-center disabled:opacity-30"><Plus className="h-3.5 w-3.5" /></button>

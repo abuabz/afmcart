@@ -5,7 +5,7 @@ import { ShopButton } from "@/components/home/ui"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header />
       <main className="overflow-x-clip">
         <PageHero title="Not here any more" intro="This page or product may have been removed, or the link is mistyped. The shop has everything we stock right now.">

@@ -22,7 +22,7 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header />
       <main className="overflow-x-clip">
         <PageHero
@@ -51,7 +51,7 @@ export default function AboutPage() {
 
         <Marquee
           text={site.marquee}
-          className="bg-avera-sun py-5 text-2xl md:py-7 md:text-[32px]"
+          className="border-y border-avera-ink bg-avera-cream py-5 text-2xl md:py-7 md:text-[32px]"
           separator={<span className="mx-6 translate-y-2 text-5xl leading-none">*</span>}
         />
 

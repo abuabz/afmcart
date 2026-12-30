@@ -59,13 +59,13 @@ export default function TrackOrder() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header />
       <main className="overflow-x-clip">
         <PageHero title="Track your order" intro="Enter the mobile number and pincode you used at checkout. No account needed." />
 
         <div className="mx-auto grid max-w-[1440px] items-start gap-3 px-3 pb-8 pt-3 md:gap-4 md:px-8 md:pt-4 lg:grid-cols-[1fr_1.4fr]">
-          <form onSubmit={submit} className="grid gap-5 rounded-[28px] bg-avera-cream p-6 md:rounded-[36px] md:p-10 lg:sticky lg:top-28">
+          <form onSubmit={submit} className="grid gap-5 rounded-[28px] bg-avera-linen p-6 md:rounded-[36px] md:p-10 lg:sticky lg:top-28">
             <TextField id="track-phone" label="Mobile number" autoComplete="tel-national" inputMode="numeric" value={phone} onChange={(event) => setPhone(mobileDigits(event.target.value))} required minLength={10} placeholder="10-digit mobile number" />
             <TextField id="track-pincode" label="Delivery pincode" autoComplete="postal-code" inputMode="numeric" value={pincode} onChange={(event) => setPincode(event.target.value.replace(/\D/g, "").slice(0, 6))} required minLength={6} maxLength={6} placeholder="6-digit pincode" />
             {error && <p role="alert" className="text-sm text-red-700">{error}</p>}

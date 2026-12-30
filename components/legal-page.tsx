@@ -12,11 +12,11 @@ export default function LegalPage({ title, updated, intro, sections, contactNote
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header />
       <main className="overflow-x-clip">
         <PageHero title={title} intro={intro}>
-          <span className="rounded-full bg-white px-5 py-2.5 text-sm font-medium">Last updated {updated}</span>
+          <span className="rounded-full bg-avera-cream px-5 py-2.5 text-sm font-medium ring-1 ring-avera-ink">Last updated {updated}</span>
         </PageHero>
         <div className="mx-auto max-w-[1100px] px-6 py-14 md:px-14 md:py-20">
           <div className="divide-y divide-neutral-200">
@@ -36,7 +36,7 @@ export default function LegalPage({ title, updated, intro, sections, contactNote
               </section>
             ))}
           </div>
-          <p className="mt-8 rounded-2xl bg-avera-cream px-6 py-5 text-sm leading-relaxed text-neutral-700 [&_a]:font-semibold [&_a]:text-avera-ink [&_a]:underline [&_a]:underline-offset-4">{children}</p>
+          <p className="mt-8 rounded-2xl bg-avera-linen px-6 py-5 text-sm leading-relaxed text-neutral-700 [&_a]:font-semibold [&_a]:text-avera-ink [&_a]:underline [&_a]:underline-offset-4">{children}</p>
         </div>
       </main>
       <Footer />

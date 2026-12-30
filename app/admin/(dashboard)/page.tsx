@@ -48,8 +48,8 @@ export default function AdminDashboard() {
   });
 
   const kpis = [
-    { title: "Online Orders", value: loadingOrders ? "..." : onlineOrders.length, icon: PackageCheck, href: "/admin/orders", color: "text-avera-ink", bg: "bg-avera-cream" },
-    { title: "Total Products", value: loadingProducts ? "..." : products.length, icon: Package, href: "/admin/products", color: "text-avera-ink", bg: "bg-avera-cream" },
+    { title: "Online Orders", value: loadingOrders ? "..." : onlineOrders.length, icon: PackageCheck, href: "/admin/orders", color: "text-avera-ink", bg: "bg-avera-linen" },
+    { title: "Total Products", value: loadingProducts ? "..." : products.length, icon: Package, href: "/admin/products", color: "text-avera-ink", bg: "bg-avera-linen" },
     { title: "Categories", value: loadingCategories ? "..." : categories.length, icon: ShoppingCart, href: "/admin/categories", color: "text-emerald-500", bg: "bg-emerald-50" },
   ]
 
@@ -63,7 +63,7 @@ export default function AdminDashboard() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {kpis.map((kpi, index) => (
-          <Link href={kpi.href} key={index} className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 block cursor-pointer">
+          <Link href={kpi.href} key={index} className="bg-avera-cream rounded-2xl p-6 shadow-sm border border-avera-sand hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 block cursor-pointer">
             <div className="flex justify-between items-start">
               <div>
                 <p className="text-sm font-medium text-slate-500">{kpi.title}</p>
@@ -73,22 +73,22 @@ export default function AdminDashboard() {
                 <kpi.icon className="w-8 h-8" />
               </div>
             </div>
-            <div className="mt-4 pt-4 border-t border-slate-50 flex justify-between items-center text-sm font-semibold text-slate-400 hover:text-slate-600">
+            <div className="mt-4 pt-4 border-t border-avera-sand flex justify-between items-center text-sm font-semibold text-slate-400 hover:text-slate-600">
               View details &rarr;
             </div>
           </Link>
         ))}
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between gap-4">
+      <div className="bg-avera-cream rounded-xl shadow-sm border border-avera-sand overflow-hidden">
+        <div className="p-5 border-b border-avera-sand flex items-center justify-between gap-4">
           <div><h2 className="text-lg font-bold text-slate-950">Latest online orders</h2><p className="mt-1 text-sm text-slate-500">Customer orders placed through the storefront.</p></div>
           <Link href="/admin/orders" className="text-sm font-bold text-avera-ink hover:text-black">Manage orders</Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[620px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th className="px-5 py-3">Order</th><th className="px-5 py-3">Customer</th><th className="px-5 py-3">Status</th><th className="px-5 py-3 text-right">Total</th></tr></thead>
-            <tbody className="divide-y divide-slate-100">
+            <thead className="bg-avera-linen text-xs font-bold uppercase tracking-wide text-slate-500"><tr><th className="px-5 py-3">Order</th><th className="px-5 py-3">Customer</th><th className="px-5 py-3">Status</th><th className="px-5 py-3 text-right">Total</th></tr></thead>
+            <tbody className="divide-y divide-avera-sand">
               {loadingOrders ? <tr><td colSpan={4} className="px-5 py-10 text-center text-slate-500"><Loader2 className="mr-2 inline h-4 w-4 animate-spin text-avera-ink" />Loading orders</td></tr> : onlineOrders.length === 0 ? <tr><td colSpan={4} className="px-5 py-10 text-center text-slate-500">No online orders yet.</td></tr> : onlineOrders.slice(0, 5).map((order: any) => <tr key={order._id}><td className="px-5 py-3 font-bold text-slate-900">{order.orderNumber}</td><td className="px-5 py-3 text-slate-700">{order.customer.name}</td><td className="px-5 py-3 capitalize text-slate-600">{order.status}</td><td className="px-5 py-3 text-right font-semibold text-slate-900">₹{order.total.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</td></tr>)}
             </tbody>
           </table>
@@ -96,8 +96,8 @@ export default function AdminDashboard() {
       </div>
 
       {/* Featured Products Table */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-white">
+      <div className="bg-avera-cream rounded-2xl shadow-sm border border-avera-sand overflow-hidden">
+        <div className="p-6 border-b border-avera-sand flex justify-between items-center bg-avera-cream">
           <div className="flex items-center gap-2">
             <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
             <h2 className="text-xl font-bold text-slate-900">Featured Products</h2>
@@ -107,14 +107,14 @@ export default function AdminDashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-slate-500 text-sm uppercase tracking-wider">
+              <tr className="bg-avera-linen text-slate-500 text-sm uppercase tracking-wider">
                 <th className="px-6 py-4 font-bold">Image</th>
                 <th className="px-6 py-4 font-bold">Product Name</th>
                 <th className="px-6 py-4 font-bold">Category</th>
                 <th className="px-6 py-4 font-bold">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-avera-sand">
               {loadingFeatured ? (
                 <tr>
                   <td colSpan={4} className="px-6 py-12 text-center text-slate-400">
@@ -134,9 +134,9 @@ export default function AdminDashboard() {
                   const category = product.M06_M05_product_id?.M05_M04_product_category?.M04_category_name || "Unknown";
                   
                   return (
-                    <tr key={idx} className="hover:bg-slate-50/50 transition-colors group">
+                    <tr key={idx} className="hover:bg-avera-linen/50 transition-colors group">
                       <td className="px-6 py-3">
-                        <div className="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden border border-slate-200">
+                        <div className="w-12 h-12 rounded-xl bg-avera-linen overflow-hidden border border-avera-sand">
                           {product.M06_thumbnail_image ? (
                             <img src={product.M06_thumbnail_image} alt={product.M06_product_sku_name} className="w-full h-full object-cover" />
                           ) : (

@@ -20,7 +20,7 @@ export default function MobileTabBar() {
   ];
 
   return (
-    <nav aria-label="Quick links" className="fixed inset-x-0 bottom-0 z-40 rounded-t-[22px] bg-white pb-[env(safe-area-inset-bottom)] text-avera-ink shadow-[0_-6px_24px_rgba(0,0,0,0.09)] md:hidden">
+    <nav aria-label="Quick links" className="fixed inset-x-0 bottom-0 z-40 rounded-t-[22px] bg-avera-cream pb-[env(safe-area-inset-bottom)] text-avera-ink shadow-[0_-6px_24px_rgba(0,0,0,0.09)] md:hidden">
       <ul className="grid h-16 grid-cols-5">
         {tabs.map(({ name, href, icon: Icon, count }) => {
           const isActive = pathname === href;

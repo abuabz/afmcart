@@ -13,7 +13,7 @@ export default function WishlistButton({ productId, name, className }: { product
       onClick={() => toggle(productId)}
       aria-pressed={isSaved}
       aria-label={isSaved ? `Remove ${name} from saved items` : `Save ${name}`}
-      className={cn("flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#c62828] transition-transform active:scale-90", className)}
+      className={cn("flex h-10 w-10 items-center justify-center rounded-full bg-avera-cream text-[#c62828] transition-transform active:scale-90", className)}
     >
       <Heart className={cn("h-[18px] w-[18px]", isSaved && "fill-current")} />
     </button>

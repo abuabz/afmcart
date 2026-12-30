@@ -13,7 +13,7 @@ export default function ProductCard({ product, shop = false, eager = false }: { 
   return (
     <article className="group relative min-w-0">
       <Link href={`/products/${product.id}`} className="block">
-        <span className="relative block aspect-[0.93] overflow-hidden rounded-xl bg-[#f0f0f0] md:rounded-2xl">
+        <span className="relative block aspect-[0.93] overflow-hidden rounded-xl bg-avera-linen md:rounded-2xl">
           <StoreImage
             src={product.image}
             alt={product.name}
@@ -50,9 +50,9 @@ export default function ProductCard({ product, shop = false, eager = false }: { 
 export function ProductCardSkeleton() {
   return (
     <div aria-hidden="true" className="animate-pulse">
-      <div className="aspect-[0.93] rounded-xl bg-neutral-100 md:rounded-2xl" />
-      <div className="mt-3 h-4 w-3/4 rounded bg-neutral-100" />
-      <div className="mt-2 h-4 w-1/3 rounded bg-neutral-100" />
+      <div className="aspect-[0.93] rounded-xl bg-avera-linen md:rounded-2xl" />
+      <div className="mt-3 h-4 w-3/4 rounded bg-avera-linen" />
+      <div className="mt-2 h-4 w-1/3 rounded bg-avera-linen" />
     </div>
   );
 }

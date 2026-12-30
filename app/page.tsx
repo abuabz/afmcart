@@ -20,7 +20,7 @@ export default async function HomePage() {
 
   return (
     <StorefrontData preload={[{ queryKey: FEATURED_KEY, load: getFeatured }, { queryKey: productsKey(), load: getProducts }]}>
-      <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+      <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
         <Header />
         <main>
           <Hero product={featured[0]} />

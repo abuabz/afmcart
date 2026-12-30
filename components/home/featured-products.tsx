@@ -68,7 +68,7 @@ export default function FeaturedProducts() {
             <option value="high">Price: high to low</option>
           </PillSelect>
         </div>
-        <form onSubmit={handleSearch} className="flex h-11 w-full items-center rounded-full bg-avera-cream pl-6 pr-1.5 sm:w-[280px] md:h-[52px]">
+        <form onSubmit={handleSearch} className="flex h-11 w-full items-center rounded-full bg-avera-linen pl-6 pr-1.5 sm:w-[280px] md:h-[52px]">
           <input
             type="search"
             aria-label="Search the shop"
@@ -77,7 +77,7 @@ export default function FeaturedProducts() {
             onChange={(event) => setSearch(event.target.value)}
             className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-neutral-600 md:text-sm"
           />
-          <button type="submit" aria-label="Search" className="flex h-8 w-8 items-center justify-center rounded-full bg-white md:h-10 md:w-10">
+          <button type="submit" aria-label="Search" className="flex h-8 w-8 items-center justify-center rounded-full bg-avera-cream md:h-10 md:w-10">
             <Search className="h-4 w-4" />
           </button>
         </form>
@@ -95,7 +95,7 @@ export default function FeaturedProducts() {
         <div>
           {shop.isError && <p role="alert" className="mb-6 text-sm text-red-700">Products could not be loaded. Refresh the page to try again.</p>}
           {!isPending && !shop.isError && products.length + fillers.length === 0 && (
-            <p className="rounded-2xl bg-avera-cream p-8 text-sm text-neutral-600">Nothing in this category yet. Choose another one to keep browsing.</p>
+            <p className="rounded-2xl bg-avera-linen p-8 text-sm text-neutral-600">Nothing in this category yet. Choose another one to keep browsing.</p>
           )}
           <div className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
             {isPending
@@ -108,7 +108,7 @@ export default function FeaturedProducts() {
             {fillers.map((look, index) => (
               <div key={look.image} {...reveal("up", ((products.length + index) % 3) * 90)}>
               <Link href="/products" className="group block min-w-0">
-                <span className="relative block aspect-[0.93] overflow-hidden rounded-xl bg-[#f0f0f0] md:rounded-2xl">
+                <span className="relative block aspect-[0.93] overflow-hidden rounded-xl bg-avera-linen md:rounded-2xl">
                   <Image src={look.image} alt={look.name} fill sizes="(max-width: 768px) 50vw, 320px" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
                 </span>
                 <span className="mt-3 line-clamp-2 block text-[13px] font-semibold leading-snug md:mt-4 md:text-base">{look.name}</span>

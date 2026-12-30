@@ -39,7 +39,7 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-avera-ink flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-[32px] shadow-2xl p-8 relative overflow-hidden">
+      <div className="max-w-md w-full bg-avera-cream rounded-[32px] shadow-2xl p-8 relative overflow-hidden">
         {/* Decorative background shapes */}
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-32 h-32 rounded-full bg-avera-sun/40 blur-2xl"></div>
         <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-32 h-32 rounded-full bg-amber-500/10 blur-2xl"></div>
@@ -67,7 +67,7 @@ export default function AdminLogin() {
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 text-slate-900 border border-slate-200 rounded-lg focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-avera-linen text-slate-900 border border-avera-sand rounded-lg focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all"
                 placeholder="Enter admin username"
                 required
               />
@@ -82,7 +82,7 @@ export default function AdminLogin() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 text-slate-900 border border-slate-200 rounded-lg focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all"
+                className="w-full pl-10 pr-4 py-3 bg-avera-linen text-slate-900 border border-avera-sand rounded-lg focus:ring-2 focus:ring-avera-sun focus:border-avera-ink outline-none transition-all"
                 placeholder="••••••••"
                 required
               />

@@ -18,9 +18,10 @@ const config: Config = {
   			avera: {
   				ink: '#2d2d2d',
   				sun: '#ffc800',
-  				sand: '#e6e3d8',
-  				cream: '#f3f1ea',
-  				honey: '#ffe9c2'
+  				sand: '#f0e0bd',
+  				cream: '#fff8e5', // the brand card's background: pages and cards
+  				linen: '#f9ecd0', // panels, inputs and photo tiles on cream
+  				honey: '#ffdf9e'
   			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

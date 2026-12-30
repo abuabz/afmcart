@@ -33,7 +33,7 @@ export default function ProductDetails({ id }: { id: string }) {
 
   if (isPending) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-avera-cream">
         <Header hideOnMobile hideTabs />
         <ProductDetailSkeleton />
       </div>
@@ -46,7 +46,7 @@ export default function ProductDetails({ id }: { id: string }) {
 
   if (!product || !sku) {
     return (
-      <div className="min-h-screen bg-white text-avera-ink">
+      <div className="min-h-screen bg-avera-cream text-avera-ink">
         <Header />
         <main className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-6 text-center">
           <h1 className="text-2xl font-semibold">We couldn&rsquo;t open this product</h1>
@@ -105,7 +105,7 @@ export default function ProductDetails({ id }: { id: string }) {
   const addLabel = !inStock ? "Out of stock" : cartItem ? "View cart" : "Add to cart"
 
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header hideOnMobile hideTabs />
 
       <main
@@ -121,11 +121,11 @@ export default function ProductDetails({ id }: { id: string }) {
               type="button"
               aria-label="Go back"
               onClick={() => (window.history.length > 1 ? router.back() : router.push("/products"))}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 backdrop-blur"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-avera-cream/80 backdrop-blur"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <Link href="/cart" aria-label={`Cart, ${items.length} items`} className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/80 backdrop-blur">
+            <Link href="/cart" aria-label={`Cart, ${items.length} items`} className="relative flex h-11 w-11 items-center justify-center rounded-full bg-avera-cream/80 backdrop-blur">
               <ShoppingBag className="h-5 w-5" />
               {items.length > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-avera-sun px-1 text-[11px] font-semibold">{items.length}</span>}
             </Link>
@@ -169,13 +169,13 @@ export default function ProductDetails({ id }: { id: string }) {
             </div>
             <button type="button" onClick={handleAddToCart} disabled={!inStock} className="hidden h-12 flex-1 rounded-md bg-[#22211d] text-sm uppercase tracking-wide text-white transition-colors hover:bg-black disabled:bg-neutral-300 md:block">{addLabel}</button>
           </div>
-          <button type="button" onClick={handleBuyNow} disabled={!inStock} className="mt-2 hidden h-12 w-full rounded-md bg-[#ececec] text-sm uppercase tracking-wide transition-colors hover:bg-neutral-300 disabled:text-neutral-400 md:block">Buy it now</button>
+          <button type="button" onClick={handleBuyNow} disabled={!inStock} className="mt-2 hidden h-12 w-full rounded-md bg-avera-sand text-sm uppercase tracking-wide transition-colors hover:bg-neutral-300 disabled:text-neutral-400 md:block">Buy it now</button>
 
           <p className="mt-6 text-sm leading-7 text-neutral-600">
             Not sure about the fit? <Link href="/contact" className="underline underline-offset-4 hover:text-avera-ink">Ask us before you order</Link>
           </p>
 
-          <ul className="mt-5 grid grid-cols-3 rounded-md bg-[#f5f5f5] py-5 text-center text-[11px] leading-snug md:text-[13px]">
+          <ul className="mt-5 grid grid-cols-3 rounded-md bg-avera-linen py-5 text-center text-[11px] leading-snug md:text-[13px]">
             <Perk icon={<Truck />}>Free delivery over ₹50</Perk>
             <Perk icon={<PackageSearch />}>Track your order online</Perk>
             <Perk icon={<LifeBuoy />}>Help with any issue</Perk>
@@ -202,8 +202,8 @@ export default function ProductDetails({ id }: { id: string }) {
 
       <Footer />
 
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 rounded-t-[22px] bg-white px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_24px_rgba(0,0,0,0.1)] md:hidden">
-        <button type="button" onClick={handleBuyNow} disabled={!inStock} className="h-[52px] flex-1 rounded-xl border-2 border-black bg-white text-[15px] font-medium active:bg-neutral-100 disabled:border-neutral-300 disabled:text-neutral-400">Buy Now</button>
+      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 rounded-t-[22px] bg-avera-cream px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_24px_rgba(0,0,0,0.1)] md:hidden">
+        <button type="button" onClick={handleBuyNow} disabled={!inStock} className="h-[52px] flex-1 rounded-xl border-2 border-black bg-avera-cream text-[15px] font-medium active:bg-avera-linen disabled:border-neutral-300 disabled:text-neutral-400">Buy Now</button>
         <button type="button" onClick={handleAddToCart} disabled={!inStock} className="flex h-[52px] flex-1 items-center justify-center gap-2.5 rounded-xl bg-black text-[15px] font-medium text-white active:bg-neutral-800 disabled:bg-neutral-300">
           <ShoppingCart className="h-5 w-5" strokeWidth={1.75} /> {addLabel}
         </button>

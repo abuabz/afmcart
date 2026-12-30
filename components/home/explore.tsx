@@ -39,7 +39,7 @@ export default function Explore({ product }: { product?: StoreProduct }) {
             className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
           </span>
-          <span className="absolute inset-x-3.5 bottom-3.5 rounded-xl bg-white p-5">
+          <span className="absolute inset-x-3.5 bottom-3.5 rounded-xl bg-avera-cream p-5">
             <ArrowCircle className="absolute right-3 top-3 h-11 w-11" />
             <span className="block pr-14 text-xs text-neutral-500">{product ? "Featured" : "From the lookbook"}</span>
             <span className="mt-8 flex items-end justify-between gap-4 text-lg font-semibold leading-snug">
@@ -52,7 +52,7 @@ export default function Explore({ product }: { product?: StoreProduct }) {
 
         <div className="grid content-start gap-10 lg:col-span-2 lg:col-start-2 lg:row-start-2 lg:mt-16 lg:grid-cols-[180px_1fr] xl:grid-cols-[230px_1fr] lg:border-t lg:border-neutral-200 lg:pl-0 lg:pt-14">
           <div {...reveal("up")}>
-            <ThumbStack images={["/home/hero-left.webp", "/home/look-6.webp"]} className="h-14 w-14 border-white" />
+            <ThumbStack images={["/home/hero-left.webp", "/home/look-6.webp"]} className="h-14 w-14 border-avera-cream" />
             <p className="mt-4 max-w-[170px] text-sm leading-relaxed text-neutral-600">Pieces picked for every moment, big or small</p>
           </div>
           <div>
@@ -99,7 +99,7 @@ function Reel() {
         type="button"
         onClick={() => setIsPlaying((playing) => !playing)}
         aria-label={isPlaying ? "Pause lookbook" : "Play lookbook"}
-        className={`absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/40 text-white backdrop-blur-md transition hover:bg-white/60 ${isPlaying ? "opacity-0 focus-visible:opacity-100 group-hover:opacity-100" : ""}`}
+        className={`absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-avera-cream/40 text-white backdrop-blur-md transition hover:bg-avera-cream/60 ${isPlaying ? "opacity-0 focus-visible:opacity-100 group-hover:opacity-100" : ""}`}
       >
         {isPlaying ? <Pause className="h-7 w-7" /> : <Play className="ml-1 h-7 w-7" />}
       </button>

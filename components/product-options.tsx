@@ -57,7 +57,7 @@ export default function ProductOptions({ variations, versions, picks, onChoose }
                     ? cn("h-10 w-10 rounded-full border-2 p-[3px] md:h-9 md:w-9", isSelected ? "border-neutral-500" : "border-transparent hover:border-neutral-300")
                     : cn(
                         "h-11 min-w-11 rounded-full px-3 text-[15px] font-medium md:h-10 md:rounded-md md:border md:px-4 md:text-sm",
-                        isSelected ? "bg-avera-honey font-semibold md:border-avera-ink md:bg-[#22211d] md:text-white" : "bg-neutral-100 md:border-neutral-400 md:bg-white md:hover:border-avera-ink",
+                        isSelected ? "bg-avera-honey font-semibold md:border-avera-ink md:bg-[#22211d] md:text-white" : "bg-avera-linen md:border-neutral-400 md:bg-avera-cream md:hover:border-avera-ink",
                       ),
                 )}
               >

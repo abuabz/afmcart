@@ -73,7 +73,7 @@ export function ShopView({ searchParams = new URLSearchParams() }: { searchParam
   }, [term])
 
   const searchField = (id: string, className: string) => (
-    <div className={`flex h-12 items-center rounded-full bg-avera-cream pl-5 pr-1.5 focus-within:ring-2 focus-within:ring-avera-ink md:h-[52px] ${className}`}>
+    <div className={`flex h-12 items-center rounded-full bg-avera-linen pl-5 pr-1.5 focus-within:ring-2 focus-within:ring-avera-ink md:h-[52px] ${className}`}>
       <Search className="h-4 w-4 shrink-0 text-neutral-500" />
       <input
         id={id}
@@ -85,7 +85,7 @@ export function ShopView({ searchParams = new URLSearchParams() }: { searchParam
         className="min-w-0 flex-1 bg-transparent px-3 text-base outline-none placeholder:text-neutral-500 md:text-sm [&::-webkit-search-cancel-button]:hidden"
       />
       {term && (
-        <button type="button" onClick={() => setTerm("")} aria-label="Clear search" className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
+        <button type="button" onClick={() => setTerm("")} aria-label="Clear search" className="flex h-9 w-9 items-center justify-center rounded-full bg-avera-cream">
           <X className="h-4 w-4" />
         </button>
       )}
@@ -93,7 +93,7 @@ export function ShopView({ searchParams = new URLSearchParams() }: { searchParam
   )
 
   return (
-    <div className="min-h-screen bg-white text-avera-ink selection:bg-avera-sun">
+    <div className="min-h-screen bg-avera-cream text-avera-ink selection:bg-avera-sun">
       <Header hideOnMobile />
 
       <div className="relative overflow-hidden md:hidden">
@@ -109,7 +109,7 @@ export function ShopView({ searchParams = new URLSearchParams() }: { searchParam
           <div className="flex flex-1 items-center justify-center gap-1">
             <Link href="/cart" aria-label={`Cart, ${cartCount} items`} className="relative flex h-11 w-11 items-center justify-center">
               <ShoppingBag className="h-6 w-6" strokeWidth={1.75} />
-              {cartCount > 0 && <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-[#c62828] ring-2 ring-white" />}
+              {cartCount > 0 && <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-[#c62828] ring-2 ring-avera-cream" />}
             </Link>
             <button
               type="button"
@@ -187,7 +187,7 @@ export function ShopView({ searchParams = new URLSearchParams() }: { searchParam
         )}
 
         {!isPending && !isError && sorted.length === 0 ? (
-          <div className="mt-6 rounded-[28px] bg-avera-cream px-6 py-16 text-center">
+          <div className="mt-6 rounded-[28px] bg-avera-linen px-6 py-16 text-center">
             <p className="text-lg font-semibold">No products here yet</p>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-neutral-600">Try another category or a shorter search.</p>
             <button type="button" onClick={() => { setTerm(""); lastSearch.current = ""; window.history.pushState(null, "", "/products") }} className="mt-6 h-12 rounded-full bg-avera-ink px-7 text-sm text-white">
@@ -220,7 +220,7 @@ function CategoryChip({ label, category, icon, isActive, onClick }: {
       type="button"
       aria-pressed={isActive}
       onClick={onClick}
-      className={`flex h-[52px] shrink-0 items-center gap-3 rounded-lg border bg-white pl-1.5 pr-6 text-[13px] font-semibold shadow-[0_2px_10px_rgba(0,0,0,0.05)] transition-colors ${isActive ? "border-avera-sun" : "border-transparent hover:border-neutral-300"}`}
+      className={`flex h-[52px] shrink-0 items-center gap-3 rounded-lg border bg-avera-cream pl-1.5 pr-6 text-[13px] font-semibold shadow-[0_2px_10px_rgba(0,0,0,0.05)] transition-colors ${isActive ? "border-avera-sun" : "border-transparent hover:border-neutral-300"}`}
     >
       <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-md bg-avera-honey/70">
         {category?.M04_image

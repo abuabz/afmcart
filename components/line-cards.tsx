@@ -18,7 +18,7 @@ export default function LineCards() {
     <section aria-label="What we stock" className="mx-auto grid max-w-[1440px] gap-3 px-3 pb-20 md:grid-cols-3 md:gap-6 md:px-8">
       {LINES.map((line, index) => (
         <Link key={line.name} href={hrefFor(line.name)} className="group block" {...reveal("up", index * 100)}>
-          <span className="relative block h-[340px] overflow-hidden rounded-2xl bg-neutral-100 md:h-[420px]">
+          <span className="relative block h-[340px] overflow-hidden rounded-2xl bg-avera-linen md:h-[420px]">
             <span className="absolute inset-0" {...drift}>
               <Image src={line.image} alt={line.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
             </span>

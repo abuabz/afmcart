@@ -24,7 +24,7 @@ export default function Hero({ product }: { product?: StoreProduct }) {
                 width={240}
                 height={128}
                 priority
-                className="h-[0.62em] w-[1.15em] rounded-full border-4 border-white object-cover object-[48%_35%] ring-1 ring-neutral-300"
+                className="h-[0.62em] w-[1.15em] rounded-full border-4 border-avera-cream object-cover object-[48%_35%] ring-1 ring-neutral-300"
               />
               Wear
             </span>
@@ -51,7 +51,7 @@ export default function Hero({ product }: { product?: StoreProduct }) {
                 className={`transition-transform duration-500 group-hover:-translate-y-1.5 ${product ? "rounded-xl object-cover" : "object-contain object-bottom"}`}
               />
             </span>
-            <span className="relative flex items-end justify-between gap-3 rounded-xl bg-white p-4">
+            <span className="relative flex items-end justify-between gap-3 rounded-xl bg-avera-cream p-4">
               <span className="line-clamp-2 text-[15px] font-semibold leading-snug">{product?.name ?? "Green tiered maxi dress"}</span>
               <span className="shrink-0 text-lg font-medium">{product ? formatPrice(product.price) : "View"}</span>
             </span>
@@ -60,7 +60,7 @@ export default function Hero({ product }: { product?: StoreProduct }) {
           <LetsTalk className="mt-5" />
         </div>
 
-        {/* Clipped along the bottom only, so the model sinks behind the yellow band while scrolling */}
+        {/* Clipped along the bottom only, so the model sinks behind the band while scrolling */}
         <div className="relative mt-10 h-[470px] [clip-path:inset(-100%_-100%_0_-100%)] md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:h-[400px] lg:h-[440px]">
           <div className="absolute inset-0 -z-20 overflow-hidden rounded-t-[28px] bg-avera-sand md:rounded-t-[32px]">
             <div className="absolute inset-0" {...move({ y: 170, fromTop: true })}>
@@ -89,7 +89,7 @@ export default function Hero({ product }: { product?: StoreProduct }) {
           </div>
 
           <div className="absolute left-3 top-8 z-20 md:left-[11%] md:top-14" {...move({ y: -110, fromTop: true })}>
-            <span className="enter-pop block rounded-full bg-white px-5 py-2.5 text-sm font-medium shadow-lg shadow-black/10" style={enter(450)}>
+            <span className="enter-pop block rounded-full bg-avera-cream px-5 py-2.5 text-sm font-medium shadow-lg shadow-black/10" style={enter(450)}>
               {site.season} Arrivals 🔥
             </span>
           </div>
@@ -108,7 +108,7 @@ export default function Hero({ product }: { product?: StoreProduct }) {
 
       <Marquee
         text={site.marquee}
-        className="bg-avera-sun py-5 text-2xl md:py-7 md:text-[32px]"
+        className="border-y border-avera-ink bg-avera-cream py-5 text-2xl md:py-7 md:text-[32px]"
         separator={<span className="mx-6 translate-y-2 text-5xl leading-none">*</span>}
       />
     </section>
@@ -128,7 +128,7 @@ function Portrait({ src, alt, className, enterFrom }: { src: string; alt: string
       height={900}
       sizes="280px"
       style={enter(200, enterFrom)}
-      className={`enter absolute bottom-10 hidden h-[300px] w-[230px] rounded-[24px] border-[6px] border-white object-cover shadow-xl shadow-black/10 md:block lg:h-[360px] lg:w-[280px] ${className}`}
+      className={`enter absolute bottom-10 hidden h-[300px] w-[230px] rounded-[24px] border-[6px] border-avera-cream object-cover shadow-xl shadow-black/10 md:block lg:h-[360px] lg:w-[280px] ${className}`}
     />
   );
 }

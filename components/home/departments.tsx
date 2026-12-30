@@ -31,7 +31,7 @@ export default function Departments() {
             key={department.name}
             href={hrefFor(department.name === "Western Wear" ? "Western" : department.name)}
             {...reveal("wipe", position * 110)}
-            className={`group relative overflow-hidden rounded-2xl bg-neutral-100 ${position === 0 ? "col-span-2 h-[380px] md:col-span-1 md:row-span-2 md:h-[480px]" : "h-[230px] md:h-[320px]"}`}
+            className={`group relative overflow-hidden rounded-2xl bg-avera-linen ${position === 0 ? "col-span-2 h-[380px] md:col-span-1 md:row-span-2 md:h-[480px]" : "h-[230px] md:h-[320px]"}`}
           >
             <span className="absolute inset-0" {...drift}>
             <Image
@@ -48,7 +48,7 @@ export default function Departments() {
                 <ArrowCircle className="h-12 w-12" />
               </span>
             ) : (
-              <span className="absolute bottom-4 left-4 flex h-11 items-center rounded-full bg-avera-cream px-7 text-sm font-medium">{department.name}</span>
+              <span className="absolute bottom-4 left-4 flex h-11 items-center rounded-full bg-avera-linen px-7 text-sm font-medium">{department.name}</span>
             )}
           </Link>
         ))}
